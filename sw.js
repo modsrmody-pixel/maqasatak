@@ -1,9 +1,11 @@
-const CACHE_NAME = 'acrylic-calc-v5';
+const CACHE_NAME = 'acrylic-calc-v6';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
   './css/styles.css',
   './js/calculator.js',
   './js/packer.js',
