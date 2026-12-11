@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مقاساتك" />
+  <title>مقاساتك — حاسبة الأكريليك وتقطيع الألواح</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <!-- الهيدر العلوي -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <img src="./icon.svg" alt="مقاساتك" class="brand-icon" />
+        <div>
+          <h1>مقاساتك</h1>
+          <span class="brand-sub">حاسبة الأكريليك والألواح (244×122)</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn-header" id="btnSaveJob" title="حفظ الشغلانة">💾 حفظ</button>
+        <button class="icon-btn-header" id="btnNewJob" title="شغلانة جديدة">✨ جديد</button>
+      </div>
+    </div>
+
+    <!-- شريط ملخص حي يظهر دايماً وإنت واقف قدام الزبون -->
+    <div class="live-strip">
+      <div class="live-strip-item">
+        <span class="live-strip-label">ألواح 18 مم</span>
+        <span class="live-strip-val" id="hdrSheets18">0 لوح</span>
+      </div>
+      <div class="live-strip-item">
+        <span class="live-strip-label">فايبر 6 مم</span>
+        <span class="live-strip-val" id="hdrSheets6">0 لوح</span>
+      </div>
+      <div class="live-strip-item">
+        <span class="live-strip-label">الإجمالي للزبون</span>
+        <span class="live-strip-val amber" id="hdrGrandTotal">0 ج</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ==================== TAB 1: الشغلانة والمقاسات ==================== -->
+    <section id="tab-job" class="tab-panel active">
+      <div class="card">
+        <div class="field">
+          <label for="projectName">اسم الزبون / الشغلانة</label>
+          <input type="text" id="projectName" placeholder="مثلاً: مطبخ أستاذ محمد أو محل مستحضرات تجميل" />
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>لون الأكريليك الأساسي للشغلانة (ألوان السوق الحديثة)</label>
+          <div class="swatch-row" id="jobColorSwatches" style="margin-top:4px"></div>
+        </div>
+      </div>
+
+      <div class="quick-add-row">
+        <button class="btn btn-primary" id="btnAddWall">➕ إضافة حائط / علبة</button>
+        <button class="btn btn-outline" id="btnAddCustom">📐 قطعة مخصصة</button>
+      </div>
+
+      <div id="unitsContainer"></div>
+
+      <div class="card" style="background:#f8fafc">
+        <div class="card-title" style="margin-bottom:6px">
+          <span>اختصارات سريعة للتجربة</span>
+        </div>
+        <div class="preset-chips">
+          <button class="chip-btn" id="btnLoadDemoShop">🏪 مثال محل 4 حيطان</button>
+          <button class="chip-btn" id="btnLoadDemoKitchen">🍳 مثال مطبخ أكريليك (لونين + أدراج)</button>
+          <button class="chip-btn" id="btnGo3D">🧊 شوف الرسمة 3D</button>
+          <button class="chip-btn" id="btnGoCutting">📊 شوف الألواح والتقطيع ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: العرض ثلاثي الأبعاد 3D ==================== -->
+    <section id="tab-3d" class="tab-panel">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px">
+          <span>اختر العرض ثلاثي الأبعاد (3D)</span>
+        </div>
+        <div class="viewer3d-controls" id="viewer3dTargetPills" style="margin-top:0"></div>
+      </div>
+
+      <div class="viewer3d-stage">
+        <canvas id="main3DCanvas" class="viewer3d-canvas"></canvas>
+        <div class="viewer3d-hint">👆 اسحب بإيدك للف الرسمة 360°</div>
+        <button type="button" class="viewer3d-float-btn" id="btnToggleOpenMain">🚪 فتح الضلف والأدراج</button>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="card-title" style="margin-bottom:6px">
+          <span>زاوية الكاميرا والتكبير</span>
+        </div>
+        <div class="viewer3d-controls" style="margin-top:0">
+          <button class="chip-btn" data-cam-preset="iso">🧊 منظور 3D</button>
+          <button class="chip-btn" data-cam-preset="front">⬛ واجهة</button>
+          <button class="chip-btn" data-cam-preset="side">📐 جانبي</button>
+          <button class="chip-btn" data-cam-preset="top">⬇️ من فوق</button>
+          <button class="chip-btn" id="btn3DZoomIn">🔍+</button>
+          <button class="chip-btn" id="btn3DZoomOut">🔍-</button>
+        </div>
+
+        <div class="card-title" style="margin:14px 0 4px">
+          <span>لون الأكريليك / الخامة للعرض قدام الزبون</span>
+        </div>
+        <div class="swatch-row" id="viewer3dSwatches"></div>
+
+        <div style="margin-top:14px">
+          <button class="btn btn-primary btn-full" id="btnSave3DImage">📸 حفظ صورة 3D لإرسالها للزبون</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: الألواح ورسمة التقطيع ==================== -->
+    <section id="tab-cutting" class="tab-panel">
+      <div id="warningsContainer"></div>
+
+      <div class="mat-summary-grid" id="materialSummaryGrid"></div>
+
+      <div class="card no-print">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;cursor:pointer">
+            <input type="checkbox" id="chkGrainLock" style="width:18px;height:18px" />
+            مراعاة اتجاه التجزيع (منع دوران القطع)
+          </label>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-outline" id="btnCopyCutList" style="padding:8px 12px;font-size:12.5px">📋 نسخ للورشة</button>
+            <button class="btn btn-primary" id="btnPrintCut" style="padding:8px 12px;font-size:12.5px">🖨️ طباعة / PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>رسومات تقطيع الألواح (244 × 122 سم)</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-dot" style="background:#dbeafe;border-color:#1d4ed8"></span>قائم رأسي</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#d1fae5;border-color:#047857"></span>رف / سقف / أرضية</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#ffedd5;border-color:#c2410c"></span>ضلفة</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#ede9fe;border-color:#6d28d9"></span>ضهر فايبر</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#fef9c3;border-color:#a16207"></span>مخصص</span>
+        </div>
+        <div id="sheetsDiagramsContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>قائمة المقاسات للورشة (Cut List)</span>
+        </div>
+        <div id="cutListTablesContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: التسعيرة للزبون ==================== -->
+    <section id="tab-pricing" class="tab-panel">
+      <div class="price-total-box">
+        <div class="price-total-row">
+          <span>إجمالي الألواح (<span id="prTotalSheetsCount">0</span> لوح)</span>
+          <span id="prSheetsSubtotal">0 ج</span>
+        </div>
+        <div class="price-total-row">
+          <span>تقطيع + مواصلات + شريط/إكسسوار</span>
+          <span id="prExtrasSubtotal">0 ج</span>
+        </div>
+        <div class="price-total-row">
+          <span>تكلفة الشغلانة عليك</span>
+          <span id="prDirectCost">0 ج</span>
+        </div>
+        <div class="price-total-row" style="color:#34d399;font-weight:700">
+          <span>المصنعية (صافي شغلك)</span>
+          <span id="prLaborDisplay">0 ج</span>
+        </div>
+        <div class="price-grand-total">
+          <span>السعر النهائي للزبون</span>
+          <strong id="prGrandTotal">0 ج</strong>
+        </div>
+      </div>
+
+      <!-- تكلفة الألواح حسب الخامة -->
+      <div class="card">
+        <div class="card-title">
+          <span>1. حساب الألواح (اضغط على السعر لتعديله)</span>
+        </div>
+        <div id="pricingSheetsRows"></div>
+      </div>
+
+      <!-- التقطيع والمواصلات والمصنعية -->
+      <div class="card">
+        <div class="card-title">
+          <span>2. التقطيع والمواصلات والمصنعية</span>
+        </div>
+        <div class="price-row">
+          <div>
+            <span class="price-row-label">سعر تقطيع اللوح الواحد</span>
+            <span class="price-row-sub" id="prCuttingSub">0 لوح × 60 ج = 0 ج</span>
+          </div>
+          <input type="number" inputmode="decimal" class="price-input-inline" id="inCutFeePerSheet" min="0" />
+        </div>
+        <div class="price-row">
+          <div>
+            <span class="price-row-label">المواصلات والنقل</span>
+            <span class="price-row-sub">نقل الألواح والتركيب</span>
+          </div>
+          <input type="number" inputmode="decimal" class="price-input-inline" id="inTransport" min="0" />
+        </div>
+        <div class="price-row">
+          <div>
+            <span class="price-row-label">المصنعية (حسب الشغلانة)</span>
+            <span class="price-row-sub">تظهر لك فقط ولا تظهر في عرض الزبون</span>
+          </div>
+          <input type="number" inputmode="decimal" class="price-input-inline" id="inLabor" min="0" style="border-color:#10b981;background:#ecfdf5" />
+        </div>
+      </div>
+
+      <!-- الشريط PVC (اختياري) -->
+      <div class="card">
+        <label class="toggle-row" style="margin-bottom:0">
+          <div>
+            <span>3. شريط اللزق (PVC)</span>
+            <small id="pvcHintSub">محسوب أوتوماتيك للوش الظاهر</small>
+          </div>
+          <div class="switch">
+            <input type="checkbox" id="chkIncludePvc" />
+            <span class="slider"></span>
+          </div>
+        </label>
+        <div id="pvcBody" class="optional-body">
+          <div class="field-grid">
+            <div class="field" style="margin-bottom:0">
+              <label>عدد الأمتار (تلقائي + 5%)</label>
+              <input type="number" inputmode="decimal" id="inPvcMeters" min="0" />
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label>سعر المتر (جنيه)</label>
+              <input type="number" inputmode="decimal" id="inPvcPrice" min="0" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- المفصلات والرجول والإكسسوارات (اختياري) -->
+      <div class="card">
+        <label class="toggle-row" style="margin-bottom:0">
+          <div>
+            <span>4. الرجول والمفصلات والإكسسوارات (اختياري)</span>
+            <small>فعّلها لو الشغلانة فيها رجول 10 سم أو ضلف وأدراج</small>
+          </div>
+          <div class="switch">
+            <input type="checkbox" id="chkIncludeAcc" />
+            <span class="slider"></span>
+          </div>
+        </label>
+        <div id="accBody" class="optional-body hidden">
+          <div class="price-row">
+            <div>
+              <span class="price-row-label">رجول 10 سم</span>
+              <span class="price-row-sub" id="accLegsHint">مقترح: 0 رجل</span>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <input type="number" inputmode="numeric" class="price-input-inline" style="width:64px" id="inLegsCount" min="0" placeholder="عدد" />
+              <span style="font-size:12px">×</span>
+              <input type="number" inputmode="decimal" class="price-input-inline" style="width:74px" id="inLegPrice" min="0" placeholder="السعر" />
+            </div>
+          </div>
+          <div class="price-row">
+            <div>
+              <span class="price-row-label">مفصلات</span>
+              <span class="price-row-sub" id="accHingesHint">مقترح: 0 مفصلة</span>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <input type="number" inputmode="numeric" class="price-input-inline" style="width:64px" id="inHingesCount" min="0" placeholder="عدد" />
+              <span style="font-size:12px">×</span>
+              <input type="number" inputmode="decimal" class="price-input-inline" style="width:74px" id="inHingePrice" min="0" placeholder="السعر" />
+            </div>
+          </div>
+          <div class="price-row">
+            <div>
+              <span class="price-row-label">مجرى أدراج (طقم)</span>
+              <span class="price-row-sub" id="accSlidesHint">اختياري لو في أدراج</span>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <input type="number" inputmode="numeric" class="price-input-inline" style="width:64px" id="inSlidesCount" min="0" />
+              <span style="font-size:12px">×</span>
+              <input type="number" inputmode="decimal" class="price-input-inline" style="width:74px" id="inSlidePrice" min="0" />
+            </div>
+          </div>
+          <div class="price-row">
+            <div>
+              <span class="price-row-label">إكسسوارات أخرى (مقابض/ليد/مسامير)</span>
+              <span class="price-row-sub">مبلغ إجمالي</span>
+            </div>
+            <input type="number" inputmode="decimal" class="price-input-inline" id="inOtherAcc" min="0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- أزرار مشاركة عرض السعر للزبون -->
+      <div class="card">
+        <div class="share-actions">
+          <button class="btn btn-success btn-full" id="btnWhatsappQuote">💬 إرسال عرض سعر واتساب للزبون</button>
+          <button class="btn btn-outline btn-full" id="btnCopyQuote">📋 نسخ نص عرض السعر للزبون</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: الأرشيف والإعدادات ==================== -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>الشغلانات المحفوظة على الموبايل</span>
+        </div>
+        <div id="savedProjectsList"></div>
+        <div class="field-grid" style="margin-top:12px">
+          <button class="btn btn-outline" id="btnExportBackup" style="font-size:13px">⬇️ حفظ نسخة احتياطية</button>
+          <button class="btn btn-outline" id="btnImportBackup" style="font-size:13px">⬆️ استرجاع نسخة</button>
+          <input type="file" id="inImportBackupFile" accept=".json,application/json" class="hidden" />
+        </div>
+        <div class="input-hint">احفظ ملف النسخة الاحتياطية على واتساب أو درايف عشان ما تخسرش شغلاناتك وأسعارك لو غيّرت موبايلك.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>مقاسات الألواح والمنشار الافتراضية</span>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>طول اللوح (سم)</label>
+            <input type="number" inputmode="decimal" id="setSheetLength" />
+          </div>
+          <div class="field">
+            <label>عرض اللوح (سم)</label>
+            <input type="number" inputmode="decimal" id="setSheetWidth" />
+          </div>
+        </div>
+        <div class="field-grid-3">
+          <div class="field">
+            <label>سمك اللوح (سم)</label>
+            <input type="number" inputmode="decimal" step="0.1" id="setBoardThickness" />
+          </div>
+          <div class="field">
+            <label>سلاح المنشار (سم)</label>
+            <input type="number" inputmode="decimal" step="0.1" id="setKerf" />
+          </div>
+          <div class="field">
+            <label>قشط الحرف (سم)</label>
+            <input type="number" inputmode="decimal" step="0.1" id="setTrim" />
+          </div>
+        </div>
+        <div class="input-hint">الافتراضي: لوح 244 × 122 سم، سمك 1.8 سم (18 مم)، وسلاح منشار 0.4 سم (4 مم).</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>الأسعار الافتراضية للألواح (جنيه)</span>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>أكريليك لامع 18 مم</label>
+            <input type="number" inputmode="decimal" id="setPriceAcrylic" />
+          </div>
+          <div class="field">
+            <label>كونتر 18 مم</label>
+            <input type="number" inputmode="decimal" id="setPriceCounter" />
+          </div>
+          <div class="field">
+            <label>MDF 18 مم</label>
+            <input type="number" inputmode="decimal" id="setPriceMdf" />
+          </div>
+          <div class="field">
+            <label>ضهر فايبر 6 مم</label>
+            <input type="number" inputmode="decimal" id="setPriceFiber" />
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full" id="btnSaveSettings">✅ حفظ الإعدادات وتحديث الحساب</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- شريط التنقل السفلي للموبايل -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-job">
+      <span class="nav-ico">📏</span>
+      <span>الشغلانة</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-3d">
+      <span class="nav-ico">🧊</span>
+      <span>عرض 3D</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-cutting">
+      <span class="nav-ico">🪚</span>
+      <span>التقطيع</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-pricing">
+      <span class="nav-ico">💰</span>
+      <span>التسعيرة</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-settings">
+      <span class="nav-ico">⚙️</span>
+      <span>الإعدادات</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL: إضافة / تعديل حائط ==================== -->
+  <div class="modal-backdrop" id="wallModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="wallModalTitle">إضافة حائط / علبة رفوف</h2>
+        <button class="modal-close" data-close-modal="wallModal">×</button>
+      </div>
+
+      <!-- معاينة 3D حية تتحدث فوراً مع كتابة المقاسات -->
+      <div class="viewer3d-stage modal-mini">
+        <canvas id="modal3DCanvas" class="viewer3d-canvas"></canvas>
+        <div class="viewer3d-hint">🧊 اسحب للف المعاينة 3D</div>
+        <button type="button" class="viewer3d-float-btn" id="btnToggleOpenModal" style="padding:5px 10px;font-size:11.5px">🚪 فتح الضلف/الأدراج</button>
+      </div>
+
+      <div class="preset-chips" style="margin-top:0;margin-bottom:10px">
+        <button type="button" class="chip-btn" data-preset="cosmetics45">🏪 رفوف محل 45×40</button>
+        <button type="button" class="chip-btn" data-preset="cosmetics50">🏪 رفوف محل 50×40</button>
+        <button type="button" class="chip-btn" data-preset="kitchenBase">🍳 مطبخ سفلي بضلف</button>
+        <button type="button" class="chip-btn" data-preset="kitchenDrawers">🗄️ مطبخ سفلي أدراج</button>
+        <button type="button" class="chip-btn" data-preset="kitchenTop">⬆️ مطبخ علوي بضلف</button>
+        <button type="button" class="chip-btn" data-preset="kitchenTall">🚪 دولاب مطبخ طويل</button>
+      </div>
+
+      <form id="wallForm">
+        <input type="hidden" id="wfId" />
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="wfName">اسم الحائط / العلبة</label>
+            <input type="text" id="wfName" placeholder="مثلاً: علبة سفلية حوض / حائط 1" required />
+          </div>
+          <div class="field">
+            <label for="wfUnitRole">نوع الوحدة</label>
+            <select id="wfUnitRole">
+              <option value="standard">حائط رفوف / محل</option>
+              <option value="kitchenBase">مطبخ سفلي (على الأرض + رخامة)</option>
+              <option value="kitchenUpper">مطبخ علوي (معلق على الحائط)</option>
+              <option value="kitchenTall">دولاب مطبخ طويل (220-240 سم)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="wfMaterial">خامة الجسم (18 مم)</label>
+            <select id="wfMaterial">
+              <option value="acrylic18">أكريليك لامع 18 مم</option>
+              <option value="counter18">كونتر 18 مم</option>
+              <option value="mdf18">MDF 18 مم</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wfColorFinish">لون الوحدة / الضلفة (لـ 3D)</label>
+            <select id="wfColorFinish">
+              <option value="project">نفس لون الشغلانة الأساسي</option>
+              <option value="glossWhite">أبيض لامع</option>
+              <option value="glossCream">كريمي / أوف وايت</option>
+              <option value="cappuccino">كابتشينو / لاتيه</option>
+              <option value="cashmere">كشمير</option>
+              <option value="lightGray">رمادي فاتح</option>
+              <option value="anthracite">أنثراسيت / فيراني</option>
+              <option value="glossBlack">أسود لامع</option>
+              <option value="navyBlue">كحلي ملكي</option>
+              <option value="oliveGreen">أخضر زيتي</option>
+              <option value="burgundy">نبيتي / عنابي</option>
+              <option value="woodOak">خشبي أوك</option>
+              <option value="woodWalnut">خشبي جوزي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-grid-3">
+          <div class="field">
+            <label for="wfWidth">العرض (سم)</label>
+            <input type="number" inputmode="decimal" step="0.5" id="wfWidth" required />
+          </div>
+          <div class="field">
+            <label for="wfHeight">الارتفاع (سم)</label>
+            <input type="number" inputmode="decimal" step="0.5" id="wfHeight" required />
+          </div>
+          <div class="field">
+            <label for="wfDepth">العمق (سم)</label>
+            <input type="number" inputmode="decimal" step="0.5" id="wfDepth" required />
+          </div>
+        </div>
+
+        <div class="segmented" id="divModeSegmented">
+          <button type="button" data-mode="spacing" class="active">تقسيم بالمسافة (كل كام سم)</button>
+          <button type="button" data-mode="count">عدد الأعمدة والصفوف</button>
+        </div>
+
+        <div id="divSpacingBox" class="field-grid">
+          <div class="field">
+            <label for="wfColSpacing">عرض الخانة (كل كام سم)</label>
+            <input type="number" inputmode="decimal" id="wfColSpacing" value="45" min="15" />
+          </div>
+          <div class="field">
+            <label for="wfRowSpacing">ارتفاع الرف (كل كام سم)</label>
+            <input type="number" inputmode="decimal" id="wfRowSpacing" value="40" min="15" />
+          </div>
+        </div>
+
+        <div id="divCountBox" class="field-grid hidden">
+          <div class="field">
+            <label for="wfColsCount">عدد الأعمدة (الخانات عرضياً)</label>
+            <input type="number" inputmode="numeric" id="wfColsCount" value="6" min="1" />
+          </div>
+          <div class="field">
+            <label for="wfRowsCount">عدد الصفوف (الفتحات رأسياً)</label>
+            <input type="number" inputmode="numeric" id="wfRowsCount" value="6" min="1" />
+          </div>
+        </div>
+
+        <div class="live-calc-preview" id="wfLivePreview"></div>
+
+        <div class="field">
+          <label for="wfModules">عدد الأجزاء المنفصلة (للتجميع والنقل)</label>
+          <select id="wfModules">
+            <option value="1">علبة واحدة متصلة (قواطع مشتركة)</option>
+            <option value="2">مقسمة لـ 2 علبة (قائم مزدوج في النص)</option>
+            <option value="3">مقسمة لـ 3 علب</option>
+          </select>
+        </div>
+
+        <label class="toggle-row">
+          <div>
+            <span>ضهر فايبر 6 مم</span>
+            <small>يتحسب في ألواح الفايبر لوحدها ومقسم على القوائم</small>
+          </div>
+          <div class="switch">
+            <input type="checkbox" id="wfHasBack" checked />
+            <span class="slider"></span>
+          </div>
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <span>رجول 10 سم (إكسسوار)</span>
+            <small>يضيف عدد الرجول المقترح لقسم الإكسسوارات</small>
+          </div>
+          <div class="switch">
+            <input type="checkbox" id="wfHasLegs" checked />
+            <span class="slider"></span>
+          </div>
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <span>خصم 10 سم (الرجول) من ارتفاع القائم</span>
+            <small>سيبها مقفولة لو القائم 240 سم واقف كامل</small>
+          </div>
+          <div class="switch">
+            <input type="checkbox" id="wfDeductLegs" />
+            <span class="slider"></span>
+          </div>
+        </label>
+
+        <label class="toggle-row">
+          <div>
+            <span>إضافة ضلف / أبواب للعلبة</span>
+            <small>مثلاً ضلف أكريليك لامع للمطابخ أو خزنة سفلية 80 سم</small>
+          </div>
+          <div class="switch">
+            <input type="checkbox" id="wfHasDoors" />
+            <span class="slider"></span>
+          </div>
+        </label>
+
+        <div id="wfDoorsBox" class="optional-body hidden" style="margin-top:0;margin-bottom:10px;border-top:none">
+          <div class="field-grid-3">
+            <div class="field">
+              <label for="wfDoorMaterial">خامة الضلف</label>
+              <select id="wfDoorMaterial">
+                <option value="acrylic18">أكريليك لامع</option>
+                <option value="counter18">كونتر 18مم</option>
+                <option value="mdf18">MDF 18مم</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wfDoorHeight">ارتفاع الضلفة (سم)</label>
+              <input type="number" inputmode="decimal" id="wfDoorHeight" value="80" />
+            </div>
+            <div class="field">
+              <label for="wfDoorCount">عدد الضلف</label>
+              <input type="number" inputmode="numeric" id="wfDoorCount" placeholder="تلقائي" />
+            </div>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <div>
+            <span>علبة أدراج (للمطابخ)</span>
+            <small>يحسب وشوش الأدراج الأكريليك + صناديق الأدراج + المجرى</small>
+          </div>
+          <div class="switch">
+            <input type="checkbox" id="wfHasDrawers" />
+            <span class="slider"></span>
+          </div>
+        </label>
+
+        <div id="wfDrawersBox" class="optional-body hidden" style="margin-top:0;margin-bottom:10px;border-top:none">
+          <div class="field-grid">
+            <div class="field">
+              <label for="wfDrawerCount">عدد الأدراج</label>
+              <input type="number" inputmode="numeric" id="wfDrawerCount" value="3" min="1" max="8" />
+            </div>
+            <div class="field">
+              <label for="wfDrawerMatMirror">خامة وشوش الأدراج</label>
+              <select id="wfDrawerMatMirror">
+                <option value="acrylic18">أكريليك لامع</option>
+                <option value="counter18">كونتر 18مم</option>
+                <option value="mdf18">MDF 18مم</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">💾 حفظ الحائط وحساب الألواح</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: إضافة قطعة مخصصة ==================== -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="customModalTitle">إضافة قطعة مخصصة</h2>
+        <button class="modal-close" data-close-modal="customModal">×</button>
+      </div>
+      <form id="customForm">
+        <input type="hidden" id="cfId" />
+        <div class="field">
+          <label for="cfName">وصف القطعة</label>
+          <input type="text" id="cfName" placeholder="مثلاً: كاونتر كاشير / رف إضافي" required />
+        </div>
+        <div class="field">
+          <label for="cfMaterial">الخامة</label>
+          <select id="cfMaterial">
+            <option value="acrylic18">أكريليك لامع 18 مم</option>
+            <option value="counter18">كونتر 18 مم</option>
+            <option value="mdf18">MDF 18 مم</option>
+            <option value="fiber6">ضهر فايبر 6 مم</option>
+          </select>
+        </div>
+        <div class="field-grid-3">
+          <div class="field">
+            <label for="cfLength">الطول (سم)</label>
+            <input type="number" inputmode="decimal" step="0.5" id="cfLength" required />
+          </div>
+          <div class="field">
+            <label for="cfWidth">العرض (سم)</label>
+            <input type="number" inputmode="decimal" step="0.5" id="cfWidth" required />
+          </div>
+          <div class="field">
+            <label for="cfQty">العدد</label>
+            <input type="number" inputmode="numeric" id="cfQty" value="1" min="1" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="cfEdges">شريط اللزق (PVC)</label>
+          <select id="cfEdges">
+            <option value="1">جنب واحد (الطول)</option>
+            <option value="2">جنبين (طول + عرض)</option>
+            <option value="4">4 أجناب بالكامل</option>
+            <option value="0">بدون شريط</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">💾 حفظ القطعة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
