@@ -14,7 +14,1307 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --dark: #0f172a;
+  --dark-2: #1e293b;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --accent: #f59e0b;
+  --accent-dark: #d97706;
+  --success: #10b981;
+  --success-dark: #059669;
+  --danger: #ef4444;
+  --radius: 16px;
+  --radius-sm: 11px;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --nav-h: 68px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cairo', 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+  direction: rtl;
+  font-size: 15px;
+  line-height: 1.5;
+  overscroll-behavior-y: contain;
+}
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+  color: #fff;
+  padding: 12px 16px;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.22);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  color: #94a3b8;
+  display: block;
+}
+
+.header-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-btn-header {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  padding: 7px 11px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.icon-btn-header:active {
+  transform: scale(0.96);
+}
+
+/* Live Summary Strip */
+.live-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+
+.live-strip-item {
+  text-align: center;
+}
+
+.live-strip-label {
+  font-size: 10.5px;
+  color: #cbd5e1;
+  display: block;
+}
+
+.live-strip-val {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.live-strip-val.amber {
+  color: #fbbf24;
+}
+
+.live-strip-val.green {
+  color: #34d399;
+}
+
+/* Main Container */
+.app-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px 12px calc(var(--nav-h) + 26px);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: fadeIn 0.18s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.card-title {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Inputs & Forms */
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.field {
+  margin-bottom: 10px;
+}
+
+.field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 4px;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field select {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--dark);
+  background: #fff;
+  transition: border-color 0.15s;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.input-hint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 11px 16px;
+  font-size: 14.5px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  color: #fff;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #fff;
+}
+
+.btn-outline {
+  background: #fff;
+  color: var(--dark);
+  border: 1.5px solid #cbd5e1;
+}
+
+.btn-danger-soft {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 7px 10px;
+  font-size: 12.5px;
+}
+
+.btn-edit-soft {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 7px 11px;
+  font-size: 12.5px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.quick-add-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* شبكة الأيقونات الرئيسية للموبايل */
+.icon-dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dash-tile {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s, border-color 0.15s;
+}
+
+.dash-tile:active {
+  transform: scale(0.95);
+}
+
+.dash-tile-ico {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.dash-tile-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--dark);
+  text-align: center;
+  line-height: 1.25;
+}
+
+.dash-tile-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.job-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.job-bar-row input {
+  flex: 1;
+}
+
+.color-pill-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--dark);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.color-grid-modal {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.color-card-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--dark);
+  cursor: pointer;
+  text-align: right;
+}
+
+.color-card-btn.active {
+  border-color: var(--primary);
+  background: #e0f2fe;
+  color: var(--primary-dark);
+}
+
+.color-card-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(15, 23, 42, 0.25);
+  flex-shrink: 0;
+}
+
+.unit-compact-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 15px;
+  padding: 11px 12px;
+  margin-bottom: 9px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.unit-compact-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.unit-compact-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.unit-compact-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unit-compact-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.unit-icon-actions {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.mini-ico-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.mini-ico-btn:active {
+  transform: scale(0.92);
+}
+
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.chip-btn {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.chip-btn:active {
+  background: #e2e8f0;
+}
+
+/* Unit Card */
+.unit-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+
+.unit-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.unit-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.unit-name {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--dark);
+  margin: 0 0 4px;
+}
+
+.unit-dims {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  direction: ltr;
+  display: inline-block;
+}
+
+.unit-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.unit-mini-preview {
+  width: 94px;
+  flex-shrink: 0;
+}
+
+.wall-mini-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.unit-details-bar {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.unit-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--text-muted);
+}
+
+.empty-state p {
+  margin: 6px 0 14px;
+}
+
+/* Toggle Switch */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.toggle-row span {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.toggle-row small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #cbd5e1;
+  border-radius: 24px;
+  transition: 0.2s;
+}
+
+.slider::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.switch input:checked + .slider {
+  background: var(--primary);
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+/* Segmented Control */
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #e2e8f0;
+  border-radius: 10px;
+  padding: 3px;
+  margin-bottom: 10px;
+}
+
+.segmented button {
+  border: none;
+  background: transparent;
+  padding: 8px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+}
+
+.segmented button.active {
+  background: #fff;
+  color: var(--dark);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Cut Results & Material Summary */
+.mat-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mat-stat-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 12px;
+  border: 1.5px solid var(--border);
+  border-right-width: 5px;
+  box-shadow: var(--shadow);
+}
+
+.mat-stat-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.mat-stat-sheets {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--dark);
+  margin: 4px 0 2px;
+}
+
+.mat-stat-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* Sheet Diagrams */
+.sheet-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  break-inside: avoid;
+}
+
+.sheet-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sheet-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet-num {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--dark);
+}
+
+.sheet-mat-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sheet-stats {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stat-used {
+  color: var(--success-dark);
+}
+
+.stat-waste {
+  color: #dc2626;
+}
+
+.sheet-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.sheet-svg {
+  width: 100%;
+  min-width: 310px;
+  height: auto;
+  display: block;
+}
+
+.cut-piece {
+  cursor: pointer;
+}
+
+.cut-piece:hover rect,
+.cut-piece:focus rect {
+  filter: brightness(0.94);
+  stroke-width: 1.6;
+}
+
+.sheet-footer-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 7px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.tap-hint {
+  font-size: 11px;
+  color: var(--primary-dark);
+}
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid;
+}
+
+/* Cut List Table */
+.cut-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.cut-table th,
+.cut-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.cut-table th {
+  background: var(--surface-alt);
+  font-weight: 800;
+  color: #475569;
+  font-size: 12px;
+}
+
+.cut-table td.num {
+  direction: ltr;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Pricing */
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.price-row:last-child {
+  border-bottom: none;
+}
+
+.price-row-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.price-row-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.price-input-inline {
+  width: 105px;
+  padding: 7px 8px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  font-family: inherit;
+  color: var(--dark);
+}
+
+.price-total-box {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.price-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  color: #cbd5e1;
+}
+
+.price-grand-total {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  margin-top: 10px;
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.price-grand-total span:first-child {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.price-grand-total strong {
+  font-size: 25px;
+  font-weight: 900;
+  color: #fbbf24;
+}
+
+.share-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+/* Warning Banner */
+.warning-box {
+  background: #fef2f2;
+  border: 1.5px solid #fecaca;
+  color: #991b1b;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  z-index: 60;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-sheet {
+  background: #fff;
+  width: 100%;
+  max-width: 600px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 22px 22px 0 0;
+  padding: 16px 16px 24px;
+  animation: slideUp 0.2s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(35px); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.modal-close {
+  background: #f1f5f9;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--dark);
+}
+
+.live-calc-preview {
+  background: #f0f9ff;
+  border: 1.5px solid #bae6fd;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #0c4a6e;
+  font-weight: 700;
+}
+
+/* Saved Projects List */
+.project-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  background: var(--surface-alt);
+}
+
+.project-item-title {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.project-item-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  background: #fff;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  z-index: 40;
+  box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.06);
+}
+
+.nav-btn {
+  border: none;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 6px 4px;
+}
+
+.nav-btn .nav-ico {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.nav-btn.active {
+  color: var(--primary-dark);
+}
+
+.nav-btn.active .nav-ico {
+  transform: scale(1.1);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: calc(var(--nav-h) + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--dark);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  max-width: 92vw;
+  text-align: center;
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Collapsible sections */
+.optional-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==================== 3D Viewer Styles ==================== */
+.viewer3d-stage {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1.5px solid #334155;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+  background: #0f172a;
+  touch-action: none;
+}
+
+.viewer3d-stage.modal-mini {
+  height: 215px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-sm);
+}
+
+.viewer3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+.viewer3d-canvas:active {
+  cursor: grabbing;
+}
+
+.viewer3d-hint {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.viewer3d-float-btn {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.4);
+  z-index: 5;
+  transition: transform 0.12s, background 0.15s;
+}
+
+.viewer3d-float-btn:active {
+  transform: scale(0.95);
+}
+
+.viewer3d-float-btn.is-open {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+}
+
+.viewer3d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.viewer3d-controls .chip-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary-dark);
+}
+
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+}
+
+.swatch-btn.active {
+  border-color: var(--primary);
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.28);
+  flex-shrink: 0;
+}
+
+.btn-3d-soft {
+  background: #ede9fe;
+  color: #5b21b6;
+  padding: 7px 10px;
+  font-size: 12.5px;
+}
+
+/* Print Styles للورشة */
+@media print {
+  .app-header, .bottom-nav, .no-print, .modal-backdrop, .toast {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .app-main {
+    max-width: 100%;
+    padding: 0;
+  }
+  .tab-panel {
+    display: none !important;
+  }
+  #tab-cutting {
+    display: block !important;
+  }
+  .sheet-card, .card {
+    box-shadow: none;
+    border: 1px solid #94a3b8;
+  }
+  .tap-hint {
+    display: none;
+  }
+}
+
+  </style>
 </head>
 <body>
 
@@ -54,36 +1354,67 @@
 
   <main class="app-main">
 
-    <!-- ==================== TAB 1: الشغلانة والمقاسات ==================== -->
+    <!-- ==================== TAB 1: الرئيسية (نظام الأيقونات) ==================== -->
     <section id="tab-job" class="tab-panel active">
-      <div class="card">
-        <div class="field">
-          <label for="projectName">اسم الزبون / الشغلانة</label>
-          <input type="text" id="projectName" placeholder="مثلاً: مطبخ أستاذ محمد أو محل مستحضرات تجميل" />
-        </div>
-        <div class="field" style="margin-bottom:0">
-          <label>لون الأكريليك الأساسي للشغلانة (ألوان السوق الحديثة)</label>
-          <div class="swatch-row" id="jobColorSwatches" style="margin-top:4px"></div>
+      <div class="card" style="padding:11px 12px">
+        <div class="job-bar-row">
+          <input type="text" id="projectName" placeholder="اسم الزبون أو الشغلانة..." style="padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:11px;font-size:14.5px;font-family:inherit;font-weight:700" />
+          <button type="button" class="color-pill-trigger" id="btnOpenColorModal" title="تغيير لون الأكريليك">
+            <span class="swatch-dot" id="activeColorDot" style="background:#f8fafc"></span>
+            <span id="activeColorName">اللون</span>
+          </button>
         </div>
       </div>
 
-      <div class="quick-add-row">
-        <button class="btn btn-primary" id="btnAddWall">➕ إضافة حائط / علبة</button>
-        <button class="btn btn-outline" id="btnAddCustom">📐 قطعة مخصصة</button>
+      <!-- شبكة الأيقونات السريعة -->
+      <div class="icon-dashboard">
+        <button type="button" class="dash-tile" id="btnTileShopWall">
+          <span class="dash-tile-ico" style="background:#e0f2fe">🏪</span>
+          <span class="dash-tile-label">حائط محل</span>
+          <span class="dash-tile-sub">رفوف ومربعات</span>
+        </button>
+
+        <button type="button" class="dash-tile" id="btnTileKitchen">
+          <span class="dash-tile-ico" style="background:#ffedd5">🍳</span>
+          <span class="dash-tile-label">علبة مطبخ</span>
+          <span class="dash-tile-sub">ضلف أو أدراج</span>
+        </button>
+
+        <button type="button" class="dash-tile" id="btnTileCustom">
+          <span class="dash-tile-ico" style="background:#fef3c7">📐</span>
+          <span class="dash-tile-label">قطعة حرة</span>
+          <span class="dash-tile-sub">مقاس مخصص</span>
+        </button>
+
+        <button type="button" class="dash-tile" id="btnTile3D">
+          <span class="dash-tile-ico" style="background:#ede9fe">🧊</span>
+          <span class="dash-tile-label">عرض 3D</span>
+          <span class="dash-tile-sub">فتح ضلف وأدراج</span>
+        </button>
+
+        <button type="button" class="dash-tile" id="btnTileCutting">
+          <span class="dash-tile-ico" style="background:#d1fae5">🪚</span>
+          <span class="dash-tile-label">التقطيع</span>
+          <span class="dash-tile-sub">الألواح والرسمة</span>
+        </button>
+
+        <button type="button" class="dash-tile" id="btnTilePricing">
+          <span class="dash-tile-ico" style="background:#fee2e2">💰</span>
+          <span class="dash-tile-label">التسعيرة</span>
+          <span class="dash-tile-sub">حساب وواتساب</span>
+        </button>
       </div>
 
-      <div id="unitsContainer"></div>
-
-      <div class="card" style="background:#f8fafc">
-        <div class="card-title" style="margin-bottom:6px">
-          <span>اختصارات سريعة للتجربة</span>
+      <!-- قائمة الوحدات المضافة بشكل مرتب ومختصر -->
+      <div class="card" style="padding:12px">
+        <div class="card-title" style="margin-bottom:8px">
+          <span>الوحدات والحيطان (<span id="unitsCountBadge">0</span>)</span>
+          <div style="display:flex;gap:5px">
+            <button type="button" class="chip-btn" id="btnLoadDemoShop" style="padding:4px 9px;font-size:11.5px">🏪 مثال محل</button>
+            <button type="button" class="chip-btn" id="btnLoadDemoKitchen" style="padding:4px 9px;font-size:11.5px">🍳 مثال مطبخ</button>
+          </div>
         </div>
-        <div class="preset-chips">
-          <button class="chip-btn" id="btnLoadDemoShop">🏪 مثال محل 4 حيطان</button>
-          <button class="chip-btn" id="btnLoadDemoKitchen">🍳 مثال مطبخ أكريليك (لونين + أدراج)</button>
-          <button class="chip-btn" id="btnGo3D">🧊 شوف الرسمة 3D</button>
-          <button class="chip-btn" id="btnGoCutting">📊 شوف الألواح والتقطيع ←</button>
-        </div>
+        <div id="unitsContainer"></div>
       </div>
     </section>
 
@@ -690,9 +2021,3687 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: اختيار لون الأكريليك ==================== -->
+  <div class="modal-backdrop" id="colorModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>🎨 اختر لون الأكريليك للشغلانة</h2>
+        <button class="modal-close" data-close-modal="colorModal">×</button>
+      </div>
+      <div class="color-grid-modal" id="colorModalGrid"></div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
-  <script type="module" src="./js/app.js"></script>
+  <script>
+(function () {
+  "use strict";
+
+  // ===== calculator.js =====
+// محرك حساب المقاسات والقطع والـ PVC والإكسسوارات لشغل الأكريليك والكونتر والـ MDF
+
+const MATERIALS = {
+  acrylic18: {
+    id: 'acrylic18',
+    name: 'أكريليك لامع 18 مم',
+    shortName: 'أكريليك 18مم',
+    thickness: 1.8, // سم
+    defaultPrice: 2850,
+    color: '#0ea5e9',
+    badgeBg: '#e0f2fe',
+    badgeText: '#0369a1'
+  },
+  counter18: {
+    id: 'counter18',
+    name: 'كونتر 18 مم',
+    shortName: 'كونتر 18مم',
+    thickness: 1.8,
+    defaultPrice: 1250,
+    color: '#d97706',
+    badgeBg: '#fef3c7',
+    badgeText: '#92400e'
+  },
+  mdf18: {
+    id: 'mdf18',
+    name: 'MDF 18 مم',
+    shortName: 'MDF 18مم',
+    thickness: 1.8,
+    defaultPrice: 1150,
+    color: '#10b981',
+    badgeBg: '#d1fae5',
+    badgeText: '#065f46'
+  },
+  fiber6: {
+    id: 'fiber6',
+    name: 'ضهر فايبر 6 مم',
+    shortName: 'فايبر 6مم',
+    thickness: 0.6,
+    defaultPrice: 475,
+    color: '#8b5cf6',
+    badgeBg: '#ede9fe',
+    badgeText: '#5b21b6'
+  }
+};
+
+const ROLE_META = {
+  upright: { label: 'قائم رأسي', color: '#2563eb', fill: '#dbeafe', stroke: '#1d4ed8' },
+  shelf: { label: 'رف / سقف / أرضية', color: '#059669', fill: '#d1fae5', stroke: '#047857' },
+  door: { label: 'ضلفة / باب', color: '#ea580c', fill: '#ffedd5', stroke: '#c2410c' },
+  back: { label: 'ضهر فايبر', color: '#7c3aed', fill: '#ede9fe', stroke: '#6d28d9' },
+  custom: { label: 'قطعة مخصصة', color: '#ca8a04', fill: '#fef9c3', stroke: '#a16207' }
+};
+
+function round1(val) {
+  return Math.round(val * 10) / 10;
+}
+
+function round2(val) {
+  return Math.round(val * 100) / 100;
+}
+
+/**
+ * حساب ملخص هندسي لوحدة حائط أرفف / علبة
+ */
+function computeWallMetrics(unit, settings) {
+  const boardT = Number(settings.boardThickness || 1.8); // سم
+  const W = Math.max(10, Number(unit.width) || 0);
+  const H = Math.max(10, Number(unit.height) || 0);
+  const D = Math.max(5, Number(unit.depth) || 0);
+  const legH = Number(settings.legHeight || 10);
+
+  // القائم الثابت واقف (افتراضياً كامل الارتفاع 240، وإذا اختار خصم الرجول يتخصم 10 سم)
+  const uprightH = unit.deductLegs ? Math.max(10, round1(H - legH)) : round1(H);
+  const modules = Math.max(1, parseInt(unit.modules, 10) || 1);
+
+  let cols, rows;
+  if (unit.divMode === 'count') {
+    cols = Math.max(1, parseInt(unit.colsCount, 10) || 1);
+    rows = Math.max(1, parseInt(unit.rowsCount, 10) || 1);
+  } else {
+    const colSp = Math.max(12, Number(unit.colSpacing) || 45);
+    const rowSp = Math.max(12, Number(unit.rowSpacing) || 40);
+    cols = Math.max(1, Math.round((W - boardT) / (colSp + boardT)));
+    rows = Math.max(1, Math.round((uprightH - boardT) / (rowSp + boardT)));
+  }
+
+  // عدد القوائم الرأسية: لو علبة متصلة = cols + 1، لو مقسمة على علب منفصلة للتركيب = cols + modules
+  const uprightsCount = cols + modules;
+  const totalUprightT = uprightsCount * boardT;
+  const bayWidth = Math.max(5, round1((W - totalUprightT) / cols));
+
+  // في كل عمود: أرضية + سقف + (rows - 1) رف داخلي = rows + 1 قطعة أفقية
+  const shelvesPerCol = rows + 1;
+  const totalHorizontalPieces = cols * shelvesPerCol;
+  const clearRowHeight = Math.max(5, round1((uprightH - shelvesPerCol * boardT) / rows));
+
+  // الرجول المقترحة (2 رجل لكل قائم: أمام وخلف)
+  const suggestedLegs = unit.hasLegs ? uprightsCount * 2 : 0;
+
+  // الضلف والمفصلات والأدراج
+  let doorCount = 0;
+  let doorW = 0;
+  let doorH = 0;
+  let suggestedHinges = 0;
+  const drawerCount = unit.hasDrawers ? Math.max(1, parseInt(unit.drawerCount, 10) || 3) : 0;
+  let drawerFrontW = 0;
+  let drawerFrontH = 0;
+  const suggestedSlides = drawerCount;
+
+  if (drawerCount > 0) {
+    const gap = 0.3;
+    drawerFrontW = Math.max(15, round1(W - 0.6));
+    drawerFrontH = Math.max(10, round1((uprightH - (drawerCount + 1) * gap) / drawerCount));
+  }
+
+  if (unit.hasDoors && drawerCount === 0) {
+    doorCount = Math.max(1, parseInt(unit.doorCount, 10) || cols);
+    const gap = 0.3; // خلوص 3 مم
+    doorW = Math.max(10, round1((W - (doorCount + 1) * gap) / doorCount));
+    const reqDoorH = Number(unit.doorHeight) > 0 ? Math.min(uprightH, Number(unit.doorHeight)) : uprightH;
+    doorH = Math.max(10, round1(reqDoorH - 0.4));
+    const hingesPerDoor = doorH <= 100 ? 2 : doorH <= 165 ? 3 : 4;
+    suggestedHinges = doorCount * hingesPerDoor;
+  }
+
+  return {
+    W,
+    H,
+    D,
+    uprightH,
+    cols,
+    rows,
+    modules,
+    uprightsCount,
+    bayWidth,
+    shelvesPerCol,
+    totalHorizontalPieces,
+    clearRowHeight,
+    suggestedLegs,
+    doorCount,
+    doorW,
+    doorH,
+    suggestedHinges,
+    drawerCount,
+    drawerFrontW,
+    drawerFrontH,
+    suggestedSlides
+  };
+}
+
+/**
+ * توليد قائمة القطع الكاملة لكل الوحدات في المشروع
+ */
+function generateProjectPieces(units, settings) {
+  const sheetL = Number(settings.sheetLength || 244);
+  const sheetW = Number(settings.sheetWidth || 122);
+  const trim = Number(settings.sheetTrim || 0);
+  const usableL = sheetL - trim * 2;
+  const usableW = sheetW - trim * 2;
+
+  const piecesByMaterial = {};
+  let totalPvcCm = 0;
+  let totalSuggestedLegs = 0;
+  let totalSuggestedHinges = 0;
+  let totalSuggestedSlides = 0;
+  const warnings = [];
+
+  const pushPiece = (piece) => {
+    if (!piecesByMaterial[piece.material]) {
+      piecesByMaterial[piece.material] = [];
+    }
+    piecesByMaterial[piece.material].push(piece);
+  };
+
+  units.forEach((unit, uIdx) => {
+    const unitTag = unit.name?.trim() || `حائط ${uIdx + 1}`;
+
+    if (unit.type === 'custom') {
+      const len = Math.max(1, round1(Number(unit.length) || 0));
+      const wid = Math.max(1, round1(Number(unit.width) || 0));
+      const qty = Math.max(1, parseInt(unit.qty, 10) || 1);
+      const mat = unit.material || 'acrylic18';
+      const edges = Number(unit.edgeSides ?? 1);
+
+      for (let i = 0; i < qty; i++) {
+        pushPiece({
+          id: `${unit.id}_c_${i}`,
+          unitId: unit.id,
+          unitName: unitTag,
+          label: unitTag,
+          role: 'custom',
+          material: mat,
+          length: Math.max(len, wid),
+          width: Math.min(len, wid)
+        });
+      }
+
+      if (mat !== 'fiber6') {
+        if (edges === 1) totalPvcCm += qty * Math.max(len, wid);
+        else if (edges === 2) totalPvcCm += qty * (len + wid);
+        else if (edges === 4) totalPvcCm += qty * 2 * (len + wid);
+      }
+      return;
+    }
+
+    // وحدة حائط / علبة رفوف
+    const m = computeWallMetrics(unit, settings);
+    const bodyMat = unit.material || 'counter18';
+
+    totalSuggestedLegs += m.suggestedLegs;
+    totalSuggestedHinges += m.suggestedHinges;
+    totalSuggestedSlides += m.suggestedSlides;
+
+    // 1. القوائم الرأسية (ثابتة واقفة بطول الارتفاع)
+    for (let i = 0; i < m.uprightsCount; i++) {
+      pushPiece({
+        id: `${unit.id}_up_${i}`,
+        unitId: unit.id,
+        unitName: unitTag,
+        label: `${unitTag} - قائم`,
+        role: 'upright',
+        material: bodyMat,
+        length: m.uprightH,
+        width: m.D
+      });
+    }
+    // شريط الوش الأمامي للقوائم
+    totalPvcCm += m.uprightsCount * m.uprightH;
+
+    // 2. الرفوف والسقف والأرضية (لو علبة أدراج يبقى سقف وأرضية بس من غير رفوف وسطية)
+    const horizCount = m.drawerCount > 0 ? m.cols * 2 : m.totalHorizontalPieces;
+    for (let i = 0; i < horizCount; i++) {
+      pushPiece({
+        id: `${unit.id}_sh_${i}`,
+        unitId: unit.id,
+        unitName: unitTag,
+        label: `${unitTag} - ${m.drawerCount > 0 ? 'سقف/أرضية' : 'رف'}`,
+        role: 'shelf',
+        material: bodyMat,
+        length: Math.max(m.bayWidth, m.D),
+        width: Math.min(m.bayWidth, m.D)
+      });
+    }
+    // شريط الوش الأمامي للرفوف والسقف والأرضية
+    totalPvcCm += horizCount * m.bayWidth;
+
+    // 3. الضلف / الأبواب أو وشوش وصناديق الأدراج (اختياري)
+    if (m.drawerCount > 0) {
+      const doorMat = unit.doorMaterial || 'acrylic18';
+      const boxDepth = Math.max(20, round1(m.D - 8));
+      const boxSideH = Math.max(10, round1(Math.min(18, m.drawerFrontH - 4)));
+      const boxInnerW = Math.max(12, round1(m.W - 2 * Number(settings.boardThickness || 1.8) - 2.6 - 2 * Number(settings.boardThickness || 1.8)));
+
+      for (let d = 0; d < m.drawerCount; d++) {
+        // وش الدرج (أكريليك أو خامة الضلف)
+        pushPiece({
+          id: `${unit.id}_drf_${d}`,
+          unitId: unit.id,
+          unitName: unitTag,
+          label: `${unitTag} - وش درج`,
+          role: 'door',
+          material: doorMat,
+          length: Math.max(m.drawerFrontW, m.drawerFrontH),
+          width: Math.min(m.drawerFrontW, m.drawerFrontH)
+        });
+        totalPvcCm += 2 * (m.drawerFrontW + m.drawerFrontH);
+
+        // أجناب صندوق الدرج (2 جنب + 2 أمام/خلف من خامة الجسم)
+        for (let s = 0; s < 2; s++) {
+          pushPiece({
+            id: `${unit.id}_drs_${d}_${s}`,
+            unitId: unit.id,
+            unitName: unitTag,
+            label: `${unitTag} - جنب درج`,
+            role: 'shelf',
+            material: bodyMat,
+            length: Math.max(boxDepth, boxSideH),
+            width: Math.min(boxDepth, boxSideH)
+          });
+          pushPiece({
+            id: `${unit.id}_drb_${d}_${s}`,
+            unitId: unit.id,
+            unitName: unitTag,
+            label: `${unitTag} - عرض درج`,
+            role: 'shelf',
+            material: bodyMat,
+            length: Math.max(boxInnerW, boxSideH),
+            width: Math.min(boxInnerW, boxSideH)
+          });
+        }
+        // قاع الدرج (فايبر 6مم)
+        pushPiece({
+          id: `${unit.id}_drbt_${d}`,
+          unitId: unit.id,
+          unitName: unitTag,
+          label: `${unitTag} - قاع درج`,
+          role: 'back',
+          material: 'fiber6',
+          length: Math.max(boxDepth, boxInnerW + 2),
+          width: Math.min(boxDepth, boxInnerW + 2)
+        });
+      }
+    } else if (unit.hasDoors && m.doorCount > 0) {
+      const doorMat = unit.doorMaterial || 'acrylic18';
+      for (let i = 0; i < m.doorCount; i++) {
+        pushPiece({
+          id: `${unit.id}_dr_${i}`,
+          unitId: unit.id,
+          unitName: unitTag,
+          label: `${unitTag} - ضلفة`,
+          role: 'door',
+          material: doorMat,
+          length: Math.max(m.doorH, m.doorW),
+          width: Math.min(m.doorH, m.doorW)
+        });
+      }
+      // شريط للـ 4 أجناب للضلفة
+      totalPvcCm += m.doorCount * 2 * (m.doorW + m.doorH);
+    }
+
+    // 4. الضهر الفايبر 6 مم (اختياري) - يقطع بعرض اللوح الكامل 122 سم + الباقي عشان أقل هالك
+    if (unit.hasBack) {
+      const maxBackW = usableW;
+      const maxBackH = usableL;
+
+      // تقسيم الارتفاع لو زاد عن 244
+      const vSplits = m.uprightH > maxBackH ? Math.ceil(m.uprightH / maxBackH) : 1;
+      const panelH = round1(m.uprightH / vSplits);
+
+      const panelWidths = [];
+      let remainingW = m.W;
+      while (remainingW > 0.1) {
+        const take = remainingW > maxBackW ? maxBackW : round1(remainingW);
+        panelWidths.push(take);
+        remainingW = round1(remainingW - take);
+      }
+
+      let pIdx = 0;
+      panelWidths.forEach((pw) => {
+        for (let v = 0; v < vSplits; v++) {
+          pushPiece({
+            id: `${unit.id}_bk_${pIdx++}`,
+            unitId: unit.id,
+            unitName: unitTag,
+            label: `${unitTag} - ضهر`,
+            role: 'back',
+            material: 'fiber6',
+            length: Math.max(panelH, pw),
+            width: Math.min(panelH, pw)
+          });
+        }
+      });
+    }
+
+    if (m.uprightH > usableL) {
+      warnings.push(`تنبيه: ارتفاع "${unitTag}" (${m.uprightH} سم) أكبر من طول اللوح (${usableL} سم).`);
+    }
+    if (m.D > usableW) {
+      warnings.push(`تنبيه: عمق "${unitTag}" (${m.D} سم) أكبر من عرض اللوح (${usableW} سم).`);
+    }
+  });
+
+  // تجميع قائمة التقطيع المختصرة للورشة (نفس المقاس والخامة والنوع)
+  const cutListByMaterial = {};
+  Object.keys(piecesByMaterial).forEach((mat) => {
+    const groups = new Map();
+    piecesByMaterial[mat].forEach((p) => {
+      const key = `${p.unitName}|${p.role}|${p.length}x${p.width}`;
+      if (!groups.has(key)) {
+        groups.set(key, {
+          unitName: p.unitName,
+          role: p.role,
+          roleLabel: ROLE_META[p.role]?.label || p.role,
+          length: p.length,
+          width: p.width,
+          qty: 0
+        });
+      }
+      groups.get(key).qty += 1;
+    });
+    cutListByMaterial[mat] = Array.from(groups.values()).sort((a, b) => b.length * b.width - a.length * a.width);
+  });
+
+  // أمتار الشريط + 5% هالك بسيط للتقفيل
+  const pvcMetersExact = round1(totalPvcCm / 100);
+  const pvcMetersWithWaste = Math.ceil((totalPvcCm / 100) * 1.05);
+
+  return {
+    piecesByMaterial,
+    cutListByMaterial,
+    pvcMetersExact,
+    pvcMetersWithWaste,
+    totalSuggestedLegs,
+    totalSuggestedHinges,
+    totalSuggestedSlides,
+    warnings
+  };
+}
+
+
+  // ===== packer.js =====
+// محرك رص وتقطيع الألواح ثنائي الأبعاد (2D MaxRects Multi-Heuristic Bin Packer)
+// يحسب سمك سلاح المنشار (Kerf) بدقة ويبحث عن أقل عدد ألواح وأقل هالك
+
+class MaxRectsBin {
+  constructor(width, height, allowRotate) {
+    this.width = width;
+    this.height = height;
+    this.allowRotate = allowRotate;
+    this.freeRects = [{ x: 0, y: 0, w: width, h: height }];
+    this.placed = [];
+  }
+
+  findBestNode(pw, ph, heuristic) {
+    let best = null;
+    let bestScore1 = Infinity;
+    let bestScore2 = Infinity;
+
+    for (let i = 0; i < this.freeRects.length; i++) {
+      const r = this.freeRects[i];
+
+      // بدون دوران
+      if (pw <= r.w + 1e-6 && ph <= r.h + 1e-6) {
+        const [s1, s2] = this.scoreRect(r, pw, ph, heuristic);
+        if (s1 < bestScore1 || (Math.abs(s1 - bestScore1) < 1e-6 && s2 < bestScore2)) {
+          bestScore1 = s1;
+          bestScore2 = s2;
+          best = { x: r.x, y: r.y, w: pw, h: ph, rotated: false };
+        }
+      }
+
+      // مع دوران 90 درجة
+      if (this.allowRotate && Math.abs(pw - ph) > 1e-6 && ph <= r.w + 1e-6 && pw <= r.h + 1e-6) {
+        const [s1, s2] = this.scoreRect(r, ph, pw, heuristic);
+        if (s1 < bestScore1 || (Math.abs(s1 - bestScore1) < 1e-6 && s2 < bestScore2)) {
+          bestScore1 = s1;
+          bestScore2 = s2;
+          best = { x: r.x, y: r.y, w: ph, h: pw, rotated: true };
+        }
+      }
+    }
+    return best;
+  }
+
+  scoreRect(r, w, h, heuristic) {
+    const leftoverH = Math.abs(r.w - w);
+    const leftoverV = Math.abs(r.h - h);
+    const shortSide = Math.min(leftoverH, leftoverV);
+    const longSide = Math.max(leftoverH, leftoverV);
+
+    if (heuristic === 'BSSF') {
+      return [shortSide, longSide];
+    }
+    if (heuristic === 'BLSF') {
+      return [longSide, shortSide];
+    }
+    if (heuristic === 'BAF') {
+      const areaFit = r.w * r.h - w * h;
+      return [areaFit, shortSide];
+    }
+    // BL (Bottom-Left / Top-Left compact)
+    return [r.y + h, r.x];
+  }
+
+  placeNode(node, piece) {
+    this.placed.push({ ...node, piece });
+
+    const newFree = [];
+    for (let i = 0; i < this.freeRects.length; i++) {
+      const fr = this.freeRects[i];
+      if (!this.intersects(fr, node)) {
+        newFree.push(fr);
+        continue;
+      }
+      // تقسيم المستطيل الحر حول القطعة الموضوعة
+      if (node.x < fr.x + fr.w && node.x + node.w > fr.x) {
+        if (node.y > fr.y && node.y < fr.y + fr.h) {
+          newFree.push({ x: fr.x, y: fr.y, w: fr.w, h: node.y - fr.y });
+        }
+        if (node.y + node.h < fr.y + fr.h) {
+          newFree.push({
+            x: fr.x,
+            y: node.y + node.h,
+            w: fr.w,
+            h: fr.y + fr.h - (node.y + node.h)
+          });
+        }
+      }
+      if (node.y < fr.y + fr.h && node.y + node.h > fr.y) {
+        if (node.x > fr.x && node.x < fr.x + fr.w) {
+          newFree.push({ x: fr.x, y: fr.y, w: node.x - fr.x, h: fr.h });
+        }
+        if (node.x + node.w < fr.x + fr.w) {
+          newFree.push({
+            x: node.x + node.w,
+            y: fr.y,
+            w: fr.x + fr.w - (node.x + node.w),
+            h: fr.h
+          });
+        }
+      }
+    }
+
+    this.freeRects = this.pruneFreeList(newFree);
+  }
+
+  intersects(a, b) {
+    return !(
+      a.x >= b.x + b.w - 1e-6 ||
+      a.x + a.w <= b.x + 1e-6 ||
+      a.y >= b.y + b.h - 1e-6 ||
+      a.y + a.h <= b.y + 1e-6
+    );
+  }
+
+  isContainedIn(a, b) {
+    return (
+      a.x >= b.x - 1e-6 &&
+      a.y >= b.y - 1e-6 &&
+      a.x + a.w <= b.x + b.w + 1e-6 &&
+      a.y + a.h <= b.y + b.h + 1e-6
+    );
+  }
+
+  pruneFreeList(list) {
+    const pruned = [];
+    for (let i = 0; i < list.length; i++) {
+      const a = list[i];
+      if (a.w < 0.5 || a.h < 0.5) continue;
+      let contained = false;
+      for (let j = 0; j < list.length; j++) {
+        if (i === j) continue;
+        if (this.isContainedIn(a, list[j])) {
+          contained = true;
+          break;
+        }
+      }
+      if (!contained) pruned.push(a);
+    }
+    return pruned;
+  }
+}
+
+function packWithStrategy(pieces, usableL, usableW, kerf, allowRotate, sortFn, heuristic) {
+  const virtualL = usableL + kerf;
+  const virtualW = usableW + kerf;
+
+  const sorted = [...pieces].sort(sortFn);
+  const bins = [];
+  const unplaced = [];
+
+  for (const piece of sorted) {
+    const pw = piece.length + kerf;
+    const ph = piece.width + kerf;
+
+    const fitsNormal = pw <= virtualL + 1e-6 && ph <= virtualW + 1e-6;
+    const fitsRot = allowRotate && ph <= virtualL + 1e-6 && pw <= virtualW + 1e-6;
+
+    if (!fitsNormal && !fitsRot) {
+      unplaced.push(piece);
+      continue;
+    }
+
+    // البحث في الألواح المفتوحة أولاً (Best Fit across open bins)
+    let chosenBin = null;
+    let chosenNode = null;
+    let bestBinIdx = -1;
+
+    for (let b = 0; b < bins.length; b++) {
+      const node = bins[b].findBestNode(pw, ph, heuristic);
+      if (node) {
+        chosenBin = bins[b];
+        chosenNode = node;
+        bestBinIdx = b;
+        break; // First-Fit Decreasing يملأ الألواح الأولى للآخر ويترك اللوح الأخير بفائض كبير مفيد
+      }
+    }
+
+    if (!chosenBin) {
+      const newBin = new MaxRectsBin(virtualL, virtualW, allowRotate);
+      const node = newBin.findBestNode(pw, ph, heuristic);
+      if (node) {
+        newBin.placeNode(node, piece);
+        bins.push(newBin);
+      } else {
+        unplaced.push(piece);
+      }
+    } else {
+      chosenBin.placeNode(chosenNode, piece);
+    }
+  }
+
+  return { bins, unplaced };
+}
+
+/**
+ * تقطيع قائمة قطع لخامة واحدة على ألواح (244 × 122 سم)
+ */
+function packMaterialPieces(pieces, options) {
+  const sheetL = Number(options.sheetLength || 244);
+  const sheetW = Number(options.sheetWidth || 122);
+  const trim = Number(options.sheetTrim || 0);
+  const kerf = Number(options.kerf ?? 0.4); // 4 مم افتراضي
+  const allowRotate = options.allowRotate !== false;
+
+  const usableL = sheetL - trim * 2;
+  const usableW = sheetW - trim * 2;
+
+  if (!pieces || pieces.length === 0) {
+    return {
+      sheetLength: sheetL,
+      sheetWidth: sheetW,
+      trim,
+      kerf,
+      sheets: [],
+      sheetCount: 0,
+      unplaced: [],
+      totalUsedArea: 0,
+      totalSheetArea: 0,
+      wastePercent: 0
+    };
+  }
+
+  const sorters = [
+    (a, b) => Math.max(b.length, b.width) - Math.max(a.length, a.width) || b.length * b.width - a.length * a.width,
+    (a, b) => b.length * b.width - a.length * a.width,
+    (a, b) => b.length - a.length || b.width - a.width,
+    (a, b) => b.width - a.width || b.length - a.length,
+    (a, b) => (b.length + b.width) - (a.length + a.width)
+  ];
+  const heuristics = ['BSSF', 'BAF', 'BL'];
+
+  let bestResult = null;
+  let bestScore = Infinity;
+
+  for (const sortFn of sorters) {
+    for (const h of heuristics) {
+      const res = packWithStrategy(pieces, usableL, usableW, kerf, allowRotate, sortFn, h);
+      // نفضل: أقل عدد غير موضوع، ثم أقل عدد ألواح، ثم أقل امتلاء في اللوح الأخير (عشان يفضل منه فضلة كبيرة تنفع في شغل تاني)
+      const lastBin = res.bins[res.bins.length - 1];
+      const lastBinUsed = lastBin
+        ? lastBin.placed.reduce((acc, p) => acc + p.piece.length * p.piece.width, 0) / (usableL * usableW)
+        : 0;
+      const score = res.unplaced.length * 1e9 + res.bins.length * 1000 + lastBinUsed * 100;
+
+      if (score < bestScore) {
+        bestScore = score;
+        bestResult = res;
+      }
+    }
+  }
+
+  const sheetArea = sheetL * sheetW;
+  let totalUsedArea = 0;
+
+  const sheets = bestResult.bins.map((bin, idx) => {
+    let usedArea = 0;
+    const placements = bin.placed.map((node) => {
+      const realW = node.rotated ? node.piece.width : node.piece.length;
+      const realH = node.rotated ? node.piece.length : node.piece.width;
+      usedArea += realW * realH;
+      return {
+        x: Math.round((node.x + trim) * 100) / 100,
+        y: Math.round((node.y + trim) * 100) / 100,
+        w: realW,
+        h: realH,
+        rotated: node.rotated,
+        piece: node.piece
+      };
+    });
+
+    totalUsedArea += usedArea;
+    const usedPercent = Math.min(100, Math.round((usedArea / sheetArea) * 1000) / 10);
+    const wastePercent = Math.max(0, Math.round((100 - usedPercent) * 10) / 10);
+
+    return {
+      index: idx + 1,
+      sheetLength: sheetL,
+      sheetWidth: sheetW,
+      placements,
+      usedArea,
+      usedPercent,
+      wastePercent
+    };
+  });
+
+  const totalSheetArea = sheets.length * sheetArea;
+  const overallWaste =
+    totalSheetArea > 0
+      ? Math.max(0, Math.round((1 - totalUsedArea / totalSheetArea) * 1000) / 10)
+      : 0;
+
+  return {
+    sheetLength: sheetL,
+    sheetWidth: sheetW,
+    trim,
+    kerf,
+    sheets,
+    sheetCount: sheets.length,
+    unplaced: bestResult.unplaced,
+    totalUsedArea,
+    totalSheetArea,
+    wastePercent: overallWaste
+  };
+}
+
+
+  // ===== renderer.js =====
+// رسم مخطط تقطيع كل لوح بصيغة SVG واضحة للموبايل والطباعة للورشة
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/**
+ * إنشاء رسمة SVG للوح واحد بمقياس نسبي واضح (244 × 122)
+ */
+function renderSheetSVG(sheet, materialInfo, sheetGlobalId) {
+  const L = sheet.sheetLength; // 244
+  const W = sheet.sheetWidth;  // 122
+  const padLeft = 18;
+  const padTop = 16;
+  const padRight = 8;
+  const padBottom = 10;
+
+  const vbW = L + padLeft + padRight;
+  const vbH = W + padTop + padBottom;
+  const patternId = `hatch_${sheetGlobalId}`;
+
+  let rectsHtml = '';
+  sheet.placements.forEach((p, idx) => {
+    const meta = ROLE_META[p.piece.role] || ROLE_META.custom;
+    const rx = padLeft + p.x;
+    const ry = padTop + p.y;
+    const rw = p.w;
+    const rh = p.h;
+
+    const dimText = `${p.w}×${p.h}`;
+    const shortTag = p.piece.unitName.length > 10 ? p.piece.unitName.slice(0, 10) : p.piece.unitName;
+    const cx = rx + rw / 2;
+    const cy = ry + rh / 2;
+
+    // حساب حجم الخط المناسب حتى لا يخرج النص من المستطيل
+    const minSide = Math.min(rw, rh);
+    const maxSide = Math.max(rw, rh);
+    const isTallNarrow = rh > rw * 1.45 && rw < 38;
+
+    let labelSvg = '';
+    if (minSide >= 12) {
+      const fontSize = Math.max(4.6, Math.min(8.2, (isTallNarrow ? rh : rw) / (dimText.length * 0.68), (isTallNarrow ? rw : rh) * 0.42));
+      const smallFont = Math.max(3.6, fontSize * 0.72);
+      const transform = isTallNarrow ? ` transform="rotate(-90 ${cx} ${cy})"` : '';
+      const showSub = (isTallNarrow ? rw : rh) >= 20 && (isTallNarrow ? rh : rw) >= 26;
+
+      labelSvg = `
+        <g${transform} pointer-events="none">
+          <text x="${cx}" y="${showSub ? cy - fontSize * 0.25 : cy + fontSize * 0.35}"
+            text-anchor="middle" font-size="${fontSize.toFixed(1)}" font-weight="700"
+            fill="#0f172a" font-family="system-ui, sans-serif" direction="ltr">${dimText}</text>
+          ${showSub ? `<text x="${cx}" y="${cy + smallFont * 1.15}"
+            text-anchor="middle" font-size="${smallFont.toFixed(1)}" font-weight="600"
+            fill="${meta.stroke}" font-family="system-ui, sans-serif">${escapeHtml(shortTag)}</text>` : ''}
+        </g>
+      `;
+    } else if (maxSide >= 18) {
+      const fontSize = Math.max(3.6, Math.min(5.5, minSide * 0.55));
+      const transform = rh > rw ? ` transform="rotate(-90 ${cx} ${cy})"` : '';
+      labelSvg = `
+        <text x="${cx}" y="${cy + fontSize * 0.35}"${transform}
+          text-anchor="middle" font-size="${fontSize.toFixed(1)}" font-weight="700"
+          fill="#0f172a" font-family="system-ui, sans-serif" direction="ltr" pointer-events="none">${dimText}</text>
+      `;
+    }
+
+    const tooltipData = escapeHtml(
+      `${p.piece.label} | المقاس: ${p.piece.length} × ${p.piece.width} سم${p.rotated ? ' (مقلوبة 90°)' : ''} | موقع: (${p.x}، ${p.y})`
+    );
+
+    rectsHtml += `
+      <g class="cut-piece" data-info="${tooltipData}" tabindex="0">
+        <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}"
+          fill="${meta.fill}" stroke="${meta.stroke}" stroke-width="0.9" rx="0.6" />
+        ${labelSvg}
+      </g>
+    `;
+  });
+
+  return `
+    <div class="sheet-card">
+      <div class="sheet-card-header">
+        <div class="sheet-title">
+          <span class="sheet-num">لوح #${sheet.index}</span>
+          <span class="sheet-mat-pill" style="background:${materialInfo.badgeBg};color:${materialInfo.badgeText}">${escapeHtml(materialInfo.shortName)}</span>
+        </div>
+        <div class="sheet-stats">
+          <span class="stat-used">استغلال ${sheet.usedPercent}%</span>
+          <span class="stat-waste">هالك ${sheet.wastePercent}%</span>
+        </div>
+      </div>
+
+      <div class="sheet-svg-wrap">
+        <svg viewBox="0 0 ${vbW} ${vbH}" class="sheet-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسمة تقطيع لوح رقم ${sheet.index}">
+          <defs>
+            <pattern id="${patternId}" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="#cbd5e1" stroke-width="1.2"/>
+            </pattern>
+          </defs>
+
+          <!-- مقاس طول اللوح بالأعلى -->
+          <text x="${padLeft + L / 2}" y="10.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569" direction="ltr">${L} cm</text>
+          <!-- مقاس عرض اللوح باليسار -->
+          <text x="9" y="${padTop + W / 2}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569" direction="ltr" transform="rotate(-90 9 ${padTop + W / 2})">${W} cm</text>
+
+          <!-- خلفية اللوح (الهالك مهشر) -->
+          <rect x="${padLeft}" y="${padTop}" width="${L}" height="${W}" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+          <rect x="${padLeft}" y="${padTop}" width="${L}" height="${W}" fill="url(#${patternId})"/>
+
+          <!-- القطع المقطوعة -->
+          ${rectsHtml}
+        </svg>
+      </div>
+      <div class="sheet-footer-note">
+        <span>عدد القطع في اللوح: <strong>${sheet.placements.length}</strong> قطعة</span>
+        <span class="tap-hint">اضغط على أي قطعة لتفاصيلها</span>
+      </div>
+    </div>
+  `;
+}
+
+/**
+ * رسم معاينة مصغرة للواجهة الأمامية للحائط (عشان الزبون يشوف تقسيمة المربعات)
+ */
+function renderWallMiniPreview(metrics, unit) {
+  const cols = Math.min(metrics.cols, 12);
+  const rows = Math.min(metrics.rows, 10);
+  const svgW = 140;
+  const svgH = 92;
+  const pad = 6;
+  const innerW = svgW - pad * 2;
+  const innerH = svgH - pad * 2;
+
+  const colW = innerW / cols;
+  const rowH = innerH / rows;
+
+  let lines = '';
+  for (let c = 1; c < cols; c++) {
+    const x = pad + c * colW;
+    lines += `<line x1="${x}" y1="${pad}" x2="${x}" y2="${svgH - pad}" stroke="#2563eb" stroke-width="1.6"/>`;
+  }
+  for (let r = 1; r < rows; r++) {
+    const y = pad + r * rowH;
+    lines += `<line x1="${pad}" y1="${y}" x2="${svgW - pad}" y2="${y}" stroke="#059669" stroke-width="1.2"/>`;
+  }
+
+  let doorOverlay = '';
+  if (unit.hasDoors) {
+    const ratio = Math.min(1, (metrics.doorH || metrics.uprightH) / Math.max(1, metrics.uprightH));
+    const dh = innerH * ratio;
+    const dy = svgH - pad - dh;
+    doorOverlay = `<rect x="${pad + 1}" y="${dy}" width="${innerW - 2}" height="${dh - 1}" fill="#ea580c" fill-opacity="0.22" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+  }
+
+  return `
+    <svg viewBox="0 0 ${svgW} ${svgH}" class="wall-mini-svg" aria-hidden="true">
+      <rect x="${pad}" y="${pad}" width="${innerW}" height="${innerH}" fill="#f8fafc" stroke="#1e293b" stroke-width="2" rx="2"/>
+      ${lines}
+      ${doorOverlay}
+    </svg>
+  `;
+}
+
+
+  // ===== viewer3d.js =====
+// محرك عرض ثلاثي الأبعاد (3D) تفاعلي بدون إنترنت لعلب الأكريليك والرفوف والمحلات
+
+const FINISH_PALETTES = {
+  glossWhite: {
+    name: 'أبيض لامع',
+    swatch: '#f8fafc',
+    base: [245, 248, 252],
+    edge: '#94a3b8',
+    gloss: true
+  },
+  glossCream: {
+    name: 'كريمي / أوف وايت',
+    swatch: '#f5efe6',
+    base: [242, 233, 219],
+    edge: '#a89984',
+    gloss: true
+  },
+  cappuccino: {
+    name: 'كابتشينو / لاتيه',
+    swatch: '#c8b6a6',
+    base: [204, 184, 166],
+    edge: '#8d7966',
+    gloss: true
+  },
+  cashmere: {
+    name: 'كشمير',
+    swatch: '#d8a7b1',
+    base: [222, 174, 184],
+    edge: '#9e6874',
+    gloss: true
+  },
+  lightGray: {
+    name: 'رمادي فاتح',
+    swatch: '#cbd5e1',
+    base: [202, 212, 224],
+    edge: '#64748b',
+    gloss: true
+  },
+  anthracite: {
+    name: 'أنثراسيت / فيراني',
+    swatch: '#374151',
+    base: [66, 76, 92],
+    edge: '#1f2937',
+    gloss: true
+  },
+  glossBlack: {
+    name: 'أسود لامع',
+    swatch: '#18181b',
+    base: [38, 42, 52],
+    edge: '#09090b',
+    gloss: true
+  },
+  navyBlue: {
+    name: 'كحلي ملكي',
+    swatch: '#1e3a5f',
+    base: [38, 68, 108],
+    edge: '#0f2340',
+    gloss: true
+  },
+  oliveGreen: {
+    name: 'أخضر زيتي',
+    swatch: '#4a6b5d',
+    base: [82, 114, 100],
+    edge: '#2f4a3f',
+    gloss: true
+  },
+  burgundy: {
+    name: 'نبيتي / عنابي',
+    swatch: '#7c2d3b',
+    base: [132, 48, 64],
+    edge: '#4c1822',
+    gloss: true
+  },
+  woodOak: {
+    name: 'خشبي أوك',
+    swatch: '#d4a373',
+    base: [214, 168, 118],
+    edge: '#8d5b2d',
+    gloss: false
+  },
+  woodWalnut: {
+    name: 'خشبي جوزي',
+    swatch: '#6f4e37',
+    base: [122, 86, 62],
+    edge: '#4a3222',
+    gloss: false
+  }
+};
+
+function materialDefaultPalette(materialId) {
+  if (materialId === 'counter18') return FINISH_PALETTES.woodOak;
+  if (materialId === 'mdf18') return FINISH_PALETTES.glossCream;
+  return FINISH_PALETTES.glossWhite;
+}
+
+function shadeRGB(rgb, factor) {
+  const r = Math.max(0, Math.min(255, Math.round(rgb[0] * factor)));
+  const g = Math.max(0, Math.min(255, Math.round(rgb[1] * factor)));
+  const b = Math.max(0, Math.min(255, Math.round(rgb[2] * factor)));
+  return `rgb(${r},${g},${b})`;
+}
+
+/**
+ * توليد مجسمات 3D (صناديق مقسمة بدون تداخل) لحائط واحد في الإحداثيات المحلية
+ * المركز الأفقي X=0، الأرضية Y=0، الضهر في الخلف Z=-D/2 والوش للأمام Z=+D/2
+ */
+function buildWallBoxesLocal(unit, settings, customPaletteKey = 'auto', openProgress = 0) {
+  const boxes = [];
+  const t = Number(settings.boardThickness || 1.8);
+  const legH = unit.hasLegs ? Number(settings.legHeight || 10) : 0;
+
+  if (unit.type === 'custom') {
+    const pal = customPaletteKey !== 'auto' && FINISH_PALETTES[customPaletteKey]
+      ? FINISH_PALETTES[customPaletteKey]
+      : materialDefaultPalette(unit.material);
+    const L = Number(unit.length) || 100;
+    const W = Number(unit.width) || 40;
+    const thick = unit.material === 'fiber6' ? 0.6 : t;
+    boxes.push({
+      cx: 0, cy: W / 2, cz: 0,
+      sx: L, sy: W, sz: thick,
+      rgb: pal.base, edge: pal.edge, gloss: pal.gloss
+    });
+    return { boxes, width: L, height: W, depth: thick, totalHeight: W };
+  }
+
+  const m = computeWallMetrics(unit, settings);
+  // اختيار لون الضلفة/الوحدة: لو للوحدة لون خاص نستخدمه (عشان مطبخ لونين!) وإلا لون الشغلانة
+  const unitSpecificKey = unit.colorFinish && unit.colorFinish !== 'project' && FINISH_PALETTES[unit.colorFinish]
+    ? unit.colorFinish
+    : null;
+  const activeKey = unitSpecificKey || (customPaletteKey !== 'auto' && FINISH_PALETTES[customPaletteKey] ? customPaletteKey : null);
+
+  const bodyPal = (unit.hasDoors || unit.hasDrawers) && unit.material === 'counter18'
+    ? FINISH_PALETTES.glossWhite // جسم كونتر داخلي أبيض نظيف مع ضلف ملونة
+    : (activeKey ? FINISH_PALETTES[activeKey] : materialDefaultPalette(unit.material));
+
+  const doorPal = activeKey
+    ? FINISH_PALETTES[activeKey]
+    : materialDefaultPalette(unit.doorMaterial || 'acrylic18');
+
+  const W = m.W;
+  const H = m.uprightH;
+  const D = m.D;
+  const cols = m.cols;
+  const rows = m.rows;
+  const baseY = legH; // ارتفاع بداية العلبة عن الأرض
+
+  // حساب مواضع القوائم الرأسية X
+  const colStep = (W - t) / cols;
+  const uprightXs = [];
+  for (let c = 0; c <= cols; c++) {
+    uprightXs.push(-W / 2 + t / 2 + c * colStep);
+  }
+
+  // حساب مواضع الرفوف الأفقية Y (الأرضية + الرفوف الداخلية + السقف)
+  const rowStep = (H - t) / rows;
+  const shelfYs = [];
+  for (let r = 0; r <= rows; r++) {
+    shelfYs.push(baseY + t / 2 + r * rowStep);
+  }
+
+  // 1. الرجول 10 سم (أسفل كل قائم: أمام وخلف)
+  if (legH > 0) {
+    const legRgb = [55, 65, 81];
+    const legEdge = '#1f2937';
+    const legSize = 3.2;
+    const zFront = D / 2 - 4;
+    const zBack = -D / 2 + 4;
+    uprightXs.forEach((ux) => {
+      boxes.push({
+        cx: ux, cy: legH / 2, cz: zFront,
+        sx: legSize, sy: legH, sz: legSize,
+        rgb: legRgb, edge: legEdge, gloss: false
+      });
+      boxes.push({
+        cx: ux, cy: legH / 2, cz: zBack,
+        sx: legSize, sy: legH, sz: legSize,
+        rgb: legRgb, edge: legEdge, gloss: false
+      });
+    });
+  }
+
+  // 2. القوائم الرأسية (مقسمة لمقاطع على ارتفاع كل صف لتجنب أي تداخل في الترتيب 3D)
+  for (let c = 0; c < uprightXs.length; c++) {
+    const ux = uprightXs[c];
+    for (let r = 0; r < rows; r++) {
+      const y0 = baseY + r * (H / rows);
+      const y1 = baseY + (r + 1) * (H / rows);
+      boxes.push({
+        cx: ux,
+        cy: (y0 + y1) / 2,
+        cz: 0,
+        sx: t,
+        sy: y1 - y0,
+        sz: D,
+        rgb: bodyPal.base,
+        edge: bodyPal.edge,
+        gloss: bodyPal.gloss
+      });
+    }
+  }
+
+  // 3. الرفوف والسقف والأرضية لكل عمود
+  const innerBayW = Math.max(2, colStep - t);
+  for (let c = 0; c < cols; c++) {
+    const bx = (uprightXs[c] + uprightXs[c + 1]) / 2;
+    for (let r = 0; r <= rows; r++) {
+      boxes.push({
+        cx: bx,
+        cy: shelfYs[r],
+        cz: 0,
+        sx: innerBayW,
+        sy: t,
+        sz: D - (unit.hasBack ? 0.6 : 0),
+        rgb: bodyPal.base,
+        edge: bodyPal.edge,
+        gloss: bodyPal.gloss
+      });
+    }
+  }
+
+  // 4. الضهر الفايبر 6 مم (مقسم لكل خانة لتظليل داخلي عميق ودقيق 100%)
+  if (unit.hasBack) {
+    const backRgb = [226, 232, 240];
+    const backEdge = '#cbd5e1';
+    for (let c = 0; c < cols; c++) {
+      const bx = (uprightXs[c] + uprightXs[c + 1]) / 2;
+      for (let r = 0; r < rows; r++) {
+        const yMid = (shelfYs[r] + shelfYs[r + 1]) / 2;
+        const cellH = Math.max(2, rowStep - t);
+        boxes.push({
+          cx: bx,
+          cy: yMid,
+          cz: -D / 2 + 0.3,
+          sx: innerBayW,
+          sy: cellH,
+          sz: 0.6,
+          rgb: backRgb,
+          edge: backEdge,
+          gloss: false,
+          isBack: true
+        });
+      }
+    }
+  }
+
+  // 5. وشوش الأدراج أو الضلف / الأبواب (اختياري) + حركة الفتح والقفل الواقعية
+  if (m.drawerCount > 0) {
+    const dGap = 0.6;
+    const fW = Math.max(12, W - 0.8);
+    const fH = (H - (m.drawerCount + 1) * dGap) / m.drawerCount;
+    const frontZ = D / 2 + t / 2 + 0.3;
+    const maxSlide = Math.min(34, D * 0.62);
+    const boxDepth = Math.max(20, D - 8);
+    const boxW = Math.max(10, W - 2 * t - 2.6);
+    const sideH = Math.max(9, Math.min(16, fH - 3.5));
+
+    for (let d = 0; d < m.drawerCount; d++) {
+      // تدرج واقعي للفتح (السفلي يفتح أكتر عشان كل الأدراج تبان من فوق زي المعارض!)
+      const stagger = m.drawerCount === 1 ? 1 : 0.48 + 0.52 * (1 - d / (m.drawerCount - 1));
+      const slideZ = openProgress * maxSlide * stagger;
+      const fy = baseY + dGap + fH / 2 + d * (fH + dGap);
+
+      // رسم صندوق الدرج الخشبي الداخلي لما الدرج يتفتح
+      if (slideZ > 0.5) {
+        const boxCenterZ = frontZ + slideZ - t / 2 - boxDepth / 2;
+        const boxCenterY = fy - (fH - sideH) / 2 + 1.2;
+        const boxRgb = [235, 226, 212];
+        const boxEdge = '#94a3b8';
+
+        // الجنب الأيسر والأيمن للدرج
+        boxes.push({
+          cx: -boxW / 2 + t / 2, cy: boxCenterY, cz: boxCenterZ,
+          sx: t, sy: sideH, sz: boxDepth,
+          rgb: boxRgb, edge: boxEdge, gloss: false
+        });
+        boxes.push({
+          cx: boxW / 2 - t / 2, cy: boxCenterY, cz: boxCenterZ,
+          sx: t, sy: sideH, sz: boxDepth,
+          rgb: boxRgb, edge: boxEdge, gloss: false
+        });
+        // الضهر الخلفي للدرج
+        boxes.push({
+          cx: 0, cy: boxCenterY, cz: boxCenterZ - boxDepth / 2 + t / 2,
+          sx: Math.max(4, boxW - 2 * t), sy: sideH, sz: t,
+          rgb: boxRgb, edge: boxEdge, gloss: false
+        });
+        // قاع الدرج الفايبر
+        boxes.push({
+          cx: 0, cy: boxCenterY - sideH / 2 + 0.5, cz: boxCenterZ,
+          sx: Math.max(4, boxW - 2 * t), sy: 0.8, sz: Math.max(4, boxDepth - t),
+          rgb: [216, 222, 232], edge: '#94a3b8', gloss: false
+        });
+      }
+
+      // وش الدرج الأكريليك
+      boxes.push({
+        cx: 0,
+        cy: fy,
+        cz: frontZ + slideZ,
+        sx: fW,
+        sy: fH,
+        sz: t,
+        rgb: doorPal.base,
+        edge: doorPal.edge,
+        gloss: doorPal.gloss,
+        isDoor: true
+      });
+      // مقبض أفقي للدرج
+      boxes.push({
+        cx: 0,
+        cy: fy + Math.min(3, fH * 0.15),
+        cz: frontZ + slideZ + t / 2 + 1.2,
+        sx: Math.min(24, fW * 0.35),
+        sy: 1.5,
+        sz: 1.8,
+        rgb: [203, 213, 225],
+        edge: '#334155',
+        gloss: true,
+        isDoor: true
+      });
+    }
+  } else if (unit.hasDoors && m.doorCount > 0) {
+    const dCount = m.doorCount;
+    const dGap = 0.5;
+    const dW = (W - (dCount + 1) * dGap) / dCount;
+    const dH = m.doorH;
+    const doorZ = D / 2 + t / 2 + 0.3;
+
+    for (let d = 0; d < dCount; d++) {
+      const dx = -W / 2 + dGap + dW / 2 + d * (dW + dGap);
+      const dy = baseY + dH / 2;
+      const handleSide = d % 2 === 0 ? 1 : -1;
+      // محور المفصلة عند الحرف الخارجي للضلفة
+      const pivotX = dx - handleSide * (dW / 2);
+      const pivotZ = D / 2 + 0.3;
+      const doorAngle = -handleSide * openProgress * (Math.PI * 0.43); // تفتح ~78 درجة
+
+      boxes.push({
+        cx: dx,
+        cy: dy,
+        cz: doorZ,
+        sx: dW,
+        sy: dH,
+        sz: t,
+        rgb: doorPal.base,
+        edge: doorPal.edge,
+        gloss: doorPal.gloss,
+        isDoor: true,
+        localRotY: doorAngle,
+        pivotX,
+        pivotZ
+      });
+      // مقبض معدني أنيق يدور مع الضلفة
+      const hx = dx + handleSide * (dW / 2 - Math.min(4.5, dW * 0.2));
+      const hy = unit.unitRole === 'kitchenUpper'
+        ? baseY + Math.min(14, dH * 0.22)
+        : Math.min(baseY + dH - 12, baseY + Math.max(dH * 0.65, 25));
+      boxes.push({
+        cx: hx,
+        cy: hy,
+        cz: doorZ + t / 2 + 1.2,
+        sx: 1.4,
+        sy: Math.min(18, dH * 0.28),
+        sz: 1.8,
+        rgb: [203, 213, 225],
+        edge: '#334155',
+        gloss: true,
+        isDoor: true,
+        localRotY: doorAngle,
+        pivotX,
+        pivotZ
+      });
+    }
+  }
+
+  // 6. رخامة علوية شيك في العرض الـ 3D لو الوحدة مطبخ سفلي
+  let topExtra = 0;
+  if (unit.unitRole === 'kitchenBase') {
+    const counterH = 3.5;
+    topExtra = counterH;
+    boxes.push({
+      cx: 0,
+      cy: baseY + H + counterH / 2,
+      cz: 1.5,
+      sx: W + 1.5,
+      sy: counterH,
+      sz: D + 4,
+      rgb: [228, 224, 218],
+      edge: '#64748b',
+      gloss: true
+    });
+  }
+
+  return {
+    boxes,
+    width: W,
+    height: H,
+    depth: D,
+    totalHeight: H + legH + topExtra,
+    metrics: m
+  };
+}
+
+/**
+ * تحويل صندوق محلي بتدوير حول محور Y ونقله لموقع في الغرفة
+ */
+function transformBoxY(box, angleRad, tx, ty, tz) {
+  const cos = Math.cos(angleRad);
+  const sin = Math.sin(angleRad);
+  const hx = box.sx / 2;
+  const hy = box.sy / 2;
+  const hz = box.sz / 2;
+
+  const cornersLocal = [
+    [-hx, -hy, -hz], [hx, -hy, -hz], [hx, hy, -hz], [-hx, hy, -hz],
+    [-hx, -hy,  hz], [hx, -hy,  hz], [hx, hy,  hz], [-hx, hy,  hz]
+  ];
+
+  const hasLocalRot = Boolean(box.localRotY);
+  const lCos = hasLocalRot ? Math.cos(box.localRotY) : 1;
+  const lSin = hasLocalRot ? Math.sin(box.localRotY) : 0;
+  const pivX = box.pivotX || 0;
+  const pivZ = box.pivotZ || 0;
+
+  const verts = cornersLocal.map(([lx, ly, lz]) => {
+    let px = box.cx + lx;
+    const py = box.cy + ly;
+    let pz = box.cz + lz;
+
+    if (hasLocalRot) {
+      const rx = px - pivX;
+      const rz = pz - pivZ;
+      px = rx * lCos + rz * lSin + pivX;
+      pz = -rx * lSin + rz * lCos + pivZ;
+    }
+
+    return [
+      px * cos + pz * sin + tx,
+      py + ty,
+      -px * sin + pz * cos + tz
+    ];
+  });
+
+  return {
+    verts,
+    rgb: box.rgb,
+    edge: box.edge,
+    gloss: box.gloss,
+    isBack: box.isBack,
+    isDoor: box.isDoor
+  };
+}
+
+// أوجه المكعب الـ 6 (بترتيب CCW للخارج لحساب الاتجاه والظل)
+const CUBE_FACES = [
+  { idx: [4, 5, 6, 7], name: 'front', shade: 1.00 },
+  { idx: [1, 0, 3, 2], name: 'back',  shade: 0.72 },
+  { idx: [5, 1, 2, 6], name: 'right', shade: 0.86 },
+  { idx: [0, 4, 7, 3], name: 'left',  shade: 0.80 },
+  { idx: [7, 6, 2, 3], name: 'top',   shade: 1.06 },
+  { idx: [0, 1, 5, 4], name: 'bottom',shade: 0.65 }
+];
+
+class Interactive3DViewer {
+  constructor(canvas, options = {}) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.yaw = options.yaw ?? -0.52;   // دوران أفقي (راديان)
+    this.pitch = options.pitch ?? 0.24; // ميل رأسي (راديان)
+    this.zoom = options.zoom ?? 1.0;
+    this.paletteKey = options.paletteKey || 'auto';
+    this.showDimensions = options.showDimensions !== false;
+    this.openProgress = 0; // 0 = مقفول، 1 = مفتوح
+    this.isOpen = false;
+    this._animFrame = null;
+    this._lastLoad = null;
+
+    this.sceneBoxes = [];
+    this.bounds = { minX: -100, maxX: 100, minY: 0, maxY: 240, minZ: -40, maxZ: 40 };
+    this.dimSpec = null;
+    this.titleLabel = '';
+
+    this.dragging = false;
+    this.lastX = 0;
+    this.lastY = 0;
+    this._bindInteractions();
+  }
+
+  _bindInteractions() {
+    const start = (x, y) => {
+      this.dragging = true;
+      this.lastX = x;
+      this.lastY = y;
+    };
+    const move = (x, y) => {
+      if (!this.dragging) return;
+      const dx = x - this.lastX;
+      const dy = y - this.lastY;
+      this.lastX = x;
+      this.lastY = y;
+      this.yaw += dx * 0.0085;
+      this.pitch = Math.max(-0.35, Math.min(1.15, this.pitch + dy * 0.0075));
+      this.render();
+    };
+    const end = () => {
+      this.dragging = false;
+    };
+
+    this.canvas.addEventListener('mousedown', (e) => start(e.clientX, e.clientY));
+    window.addEventListener('mousemove', (e) => move(e.clientX, e.clientY));
+    window.addEventListener('mouseup', end);
+
+    this.canvas.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length === 1) {
+          start(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      },
+      { passive: true }
+    );
+    this.canvas.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.touches.length === 1 && this.dragging) {
+          e.preventDefault();
+          move(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      },
+      { passive: false }
+    );
+    this.canvas.addEventListener('touchend', end);
+
+    this.canvas.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 0.92 : 1.08;
+        this.zoom = Math.max(0.55, Math.min(2.2, this.zoom * factor));
+        this.render();
+      },
+      { passive: false }
+    );
+  }
+
+  setCameraPreset(preset) {
+    if (preset === 'iso') {
+      this.yaw = -0.52;
+      this.pitch = 0.24;
+      this.zoom = 1.0;
+    } else if (preset === 'front') {
+      this.yaw = 0;
+      this.pitch = 0.04;
+      this.zoom = 1.05;
+    } else if (preset === 'side') {
+      this.yaw = -1.25;
+      this.pitch = 0.16;
+      this.zoom = 1.0;
+    } else if (preset === 'top') {
+      this.yaw = -0.35;
+      this.pitch = 0.92;
+      this.zoom = 0.95;
+    }
+    this.render();
+  }
+
+  adjustZoom(delta) {
+    this.zoom = Math.max(0.55, Math.min(2.2, this.zoom + delta));
+    this.render();
+  }
+
+  setPalette(paletteKey) {
+    this.paletteKey = paletteKey;
+  }
+
+  /**
+   * فتح أو قفل الضلف والأدراج بحركة ناعمة (Animation)
+   */
+  toggleOpen(forceState = null) {
+    const targetOpen = forceState !== null ? Boolean(forceState) : !this.isOpen;
+    this.isOpen = targetOpen;
+    const startVal = this.openProgress;
+    const endVal = targetOpen ? 1 : 0;
+
+    if (this._animFrame) cancelAnimationFrame(this._animFrame);
+
+    const duration = 420;
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      // easeInOutCubic
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      this.openProgress = startVal + (endVal - startVal) * eased;
+      this._rebuildCurrentScene(false);
+      if (t < 1) {
+        this._animFrame = requestAnimationFrame(step);
+      } else {
+        this._animFrame = null;
+      }
+    };
+
+    this._animFrame = requestAnimationFrame(step);
+    return this.isOpen;
+  }
+
+  _rebuildCurrentScene(recomputeBounds = true) {
+    if (!this._lastLoad) return;
+    if (this._lastLoad.mode === 'single') {
+      this._applySingleUnit(this._lastLoad.unit, this._lastLoad.settings, recomputeBounds);
+    } else {
+      this._applyShopRoom(this._lastLoad.units, this._lastLoad.settings, recomputeBounds);
+    }
+  }
+
+  /**
+   * تحميل حائط / وحدة واحدة للعرض 3D
+   */
+  loadSingleUnit(unit, settings) {
+    this._lastLoad = { mode: 'single', unit, settings };
+    this._applySingleUnit(unit, settings, true);
+  }
+
+  _applySingleUnit(unit, settings, recomputeBounds) {
+    const built = buildWallBoxesLocal(unit, settings, this.paletteKey, this.openProgress);
+    this.sceneBoxes = built.boxes.map((b) => transformBoxY(b, 0, 0, 0, 0));
+    this.titleLabel = unit.name || 'معاينة 3D';
+    this.dimSpec = {
+      width: built.width,
+      height: built.totalHeight,
+      uprightH: built.height,
+      depth: built.depth,
+      metrics: built.metrics
+    };
+    if (recomputeBounds) this._computeBounds();
+    this.render();
+  }
+
+  /**
+   * تحميل المحل بالكامل (ترتيب الحيطان على شكل غرفة محل 3D)
+   */
+  loadShopRoom(units, settings) {
+    this._lastLoad = { mode: 'room', units, settings };
+    this._applyShopRoom(units, settings, true);
+  }
+
+  _applyShopRoom(units, settings, recomputeBounds) {
+    const walls = units.filter((u) => u.type !== 'custom');
+    if (walls.length === 0) {
+      this.sceneBoxes = [];
+      this.dimSpec = null;
+      this.titleLabel = 'المحل بالكامل';
+      this.render();
+      return;
+    }
+
+    const builtWalls = walls.map((u) => ({
+      unit: u,
+      built: buildWallBoxesLocal(u, settings, this.paletteKey, this.openProgress)
+    }));
+
+    const isKitchenProject = walls.some((u) =>
+      u.unitRole === 'kitchenBase' || u.unitRole === 'kitchenUpper' || u.unitRole === 'kitchenTall'
+    );
+
+    const transformed = [];
+
+    if (isKitchenProject) {
+      // ترتيب مطبخ احترافي: العلب السفلية + الدولاب الطويل في صف واحد على الأرض، والعلب العلوية معلقة فوقها بارتفاع 152 سم
+      const floorItems = builtWalls.filter((x) => x.unit.unitRole !== 'kitchenUpper');
+      const upperItems = builtWalls.filter((x) => x.unit.unitRole === 'kitchenUpper');
+
+      const totalFloorW = floorItems.reduce((s, x) => s + x.built.width, 0) + Math.max(0, floorItems.length - 1) * 0.6;
+      let cursorX = -totalFloorW / 2;
+      const backWallZ = -35;
+
+      // حفظ بداية العلب السفلية عشان نعلّق العلب العلوية فوقها بالظبط
+      let upperStartX = -totalFloorW / 2;
+      let foundFirstBase = false;
+
+      floorItems.forEach(({ unit, built }) => {
+        if (!foundFirstBase && unit.unitRole === 'kitchenBase') {
+          upperStartX = cursorX;
+          foundFirstBase = true;
+        }
+        const tx = cursorX + built.width / 2;
+        const tz = backWallZ + built.depth / 2;
+        built.boxes.forEach((b) => {
+          transformed.push(transformBoxY(b, 0, tx, 0, tz));
+        });
+        cursorX += built.width + 0.6;
+      });
+
+      let upperCursorX = upperStartX;
+      const upperMountY = 152; // ارتفاع تعليق العلب العلوية عن الأرض
+      upperItems.forEach(({ built }) => {
+        const tx = upperCursorX + built.width / 2;
+        const tz = backWallZ + built.depth / 2;
+        built.boxes.forEach((b) => {
+          transformed.push(transformBoxY(b, 0, tx, upperMountY, tz));
+        });
+        upperCursorX += built.width + 0.6;
+      });
+
+      this.sceneBoxes = transformed;
+      this.dimSpec = null;
+      this.titleLabel = `عرض المطبخ بالكامل (${walls.length} وحدات)`;
+      if (recomputeBounds) this._computeBounds();
+      this.render();
+      return;
+    }
+
+    // ترتيب المحل (4 حيطان):
+    const w0 = builtWalls[0]?.built.width || 240;
+    const d0 = builtWalls[0]?.built.depth || 35;
+    const w1 = builtWalls[1]?.built.width || 200;
+    const w2 = builtWalls[2]?.built.width || 200;
+
+    const roomW = Math.max(w0, 220);
+    const roomD = Math.max(w1, w2, 200);
+
+    builtWalls.forEach(({ built }, idx) => {
+      let angle = 0;
+      let tx = 0;
+      let tz = 0;
+
+      if (idx === 0) {
+        // الحائط الخلفي الرئيسي
+        angle = 0;
+        tx = 0;
+        tz = -roomD / 2 + built.depth / 2;
+      } else if (idx === 1) {
+        // الحائط الأيمن
+        angle = -Math.PI / 2;
+        tx = roomW / 2 - built.depth / 2 + 12;
+        tz = -roomD / 2 + d0 + built.width / 2 + 6;
+      } else if (idx === 2) {
+        // الحائط الأيسر
+        angle = Math.PI / 2;
+        tx = -roomW / 2 + built.depth / 2 - 12;
+        tz = -roomD / 2 + d0 + built.width / 2 + 6;
+      } else if (idx === 3) {
+        // الحائط الرابع (الأمامي بفتحة مدخل أو مقابل)
+        angle = Math.PI;
+        tx = -roomW / 2 + built.width / 2;
+        tz = Math.max(w1, w2) - roomD / 2 + d0 + built.depth / 2 + 18;
+      } else {
+        // أي حيطان إضافية توضع بانتظام في الوسط كستاند عرض
+        angle = 0;
+        tx = (idx - 4) * 140;
+        tz = 20;
+      }
+
+      built.boxes.forEach((b) => {
+        transformed.push(transformBoxY(b, angle, tx, 0, tz));
+      });
+    });
+
+    this.sceneBoxes = transformed;
+    this.dimSpec = null;
+    this.titleLabel = `عرض المحل بالكامل (${walls.length} حيطان)`;
+    if (recomputeBounds) this._computeBounds();
+    this.render();
+  }
+
+  _computeBounds() {
+    if (this.sceneBoxes.length === 0) {
+      this.bounds = { minX: -100, maxX: 100, minY: 0, maxY: 200, minZ: -50, maxZ: 50 };
+      return;
+    }
+    let minX = Infinity, maxX = -Infinity;
+    let minY = Infinity, maxY = -Infinity;
+    let minZ = Infinity, maxZ = -Infinity;
+    for (const box of this.sceneBoxes) {
+      for (const [x, y, z] of box.verts) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+        if (z < minZ) minZ = z;
+        if (z > maxZ) maxZ = z;
+      }
+    }
+    this.bounds = { minX, maxX, minY, maxY, minZ, maxZ };
+  }
+
+  render() {
+    const canvas = this.canvas;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const cssW = Math.max(260, rect.width || canvas.clientWidth || 340);
+    const cssH = Math.max(190, rect.height || canvas.clientHeight || 260);
+
+    if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+    }
+
+    const ctx = this.ctx;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // خلفية ستوديو فخمة ناعمة
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, cssH);
+    bgGrad.addColorStop(0, '#0f172a');
+    bgGrad.addColorStop(0.55, '#1e293b');
+    bgGrad.addColorStop(1, '#334155');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    if (this.sceneBoxes.length === 0) {
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '700 14px Cairo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('أضف حائط لمشاهدة الرسمة 3D', cssW / 2, cssH / 2);
+      return;
+    }
+
+    const b = this.bounds;
+    const cx = (b.minX + b.maxX) / 2;
+    const cy = (b.minY + b.maxY) / 2;
+    const cz = (b.minZ + b.maxZ) / 2;
+
+    const spanX = Math.max(60, b.maxX - b.minX);
+    const spanY = Math.max(60, b.maxY - b.minY);
+    const spanZ = Math.max(40, b.maxZ - b.minZ);
+    const radius = Math.sqrt(spanX * spanX + spanY * spanY + spanZ * spanZ) / 2;
+
+    const camDist = radius * 3.1;
+    const fov = Math.min(cssW, cssH) * 1.15 * this.zoom;
+
+    const cosY = Math.cos(this.yaw);
+    const sinY = Math.sin(this.yaw);
+    const cosP = Math.cos(this.pitch);
+    const sinP = Math.sin(this.pitch);
+
+    const project = (wx, wy, wz) => {
+      const dx = wx - cx;
+      const dy = wy - cy;
+      const dz = wz - cz;
+
+      // دوران أفقي Yaw
+      const x1 = dx * cosY - dz * sinY;
+      const z1 = dx * sinY + dz * cosY;
+      // دوران رأسي Pitch
+      const y2 = dy * cosP - z1 * sinP;
+      const z2 = dy * sinP + z1 * cosP;
+
+      const depth = camDist - z2;
+      const safeDepth = Math.max(20, depth);
+      const scale = fov / safeDepth;
+      return {
+        sx: cssW / 2 + x1 * scale,
+        sy: cssH / 2 - y2 * scale + 6,
+        camX: x1,
+        camY: y2,
+        camZ: z2,
+        depth: safeDepth
+      };
+    };
+
+    // 1. رسم شبكة أرضية المحل (Floor Grid)
+    this._drawFloorGrid(ctx, b, project);
+
+    // 2. تجهيز الأوجه المرئية (Backface culling + إضاءة + ترتيب العمق)
+    const lightDir = [0.38, 0.78, 0.50]; // مصدر إضاءة علوي أمامي يمين
+    const lightLen = Math.hypot(...lightDir);
+    const lx = lightDir[0] / lightLen;
+    const ly = lightDir[1] / lightLen;
+    const lz = lightDir[2] / lightLen;
+
+    const polygons = [];
+
+    for (let i = 0; i < this.sceneBoxes.length; i++) {
+      const box = this.sceneBoxes[i];
+      const projVerts = box.verts.map(([x, y, z]) => project(x, y, z));
+
+      for (let f = 0; f < CUBE_FACES.length; f++) {
+        const face = CUBE_FACES[f];
+        const p0 = projVerts[face.idx[0]];
+        const p1 = projVerts[face.idx[1]];
+        const p2 = projVerts[face.idx[2]];
+        const p3 = projVerts[face.idx[3]];
+
+        // اختبار اتجاه الوجه على الشاشة (2D winding backface culling)
+        const cross = (p1.sx - p0.sx) * (p2.sy - p0.sy) - (p1.sy - p0.sy) * (p2.sx - p0.sx);
+        if (cross >= 0) continue; // الوجه خلفي غير مرئي
+
+        // حساب متجه العمود في فضاء الكاميرا للإضاءة الواقعية
+        const ux = p1.camX - p0.camX;
+        const uy = p1.camY - p0.camY;
+        const uz = p1.camZ - p0.camZ;
+        const vx = p3.camX - p0.camX;
+        const vy = p3.camY - p0.camY;
+        const vz = p3.camZ - p0.camZ;
+        let nx = uy * vz - uz * vy;
+        let ny = uz * vx - ux * vz;
+        let nz = ux * vy - uy * vx;
+        const nLen = Math.hypot(nx, ny, nz) || 1;
+        nx /= nLen;
+        ny /= nLen;
+        nz /= nLen;
+
+        const ndotl = Math.max(0, nx * lx + ny * ly + nz * lz);
+        let shade = 0.62 + ndotl * 0.42;
+        if (box.isBack) shade *= 0.88; // تظليل خفيف لعمق الضهر
+
+        // متوسط عمق الوجه (Painter's Algorithm)
+        const avgDepth = (p0.depth + p1.depth + p2.depth + p3.depth) / 4;
+        const minDepth = Math.min(p0.depth, p1.depth, p2.depth, p3.depth);
+
+        polygons.push({
+          pts: [p0, p1, p2, p3],
+          sortKey: avgDepth * 0.85 + minDepth * 0.15 + (box.isBack ? 1.5 : 0) - (box.isDoor ? 0.8 : 0),
+          fill: shadeRGB(box.rgb, shade),
+          edge: box.edge,
+          gloss: box.gloss && ndotl > 0.48
+        });
+      }
+    }
+
+    // ترتيب من الأبعد للأقرب
+    polygons.sort((a, b) => b.sortKey - a.sortKey);
+
+    // 3. رسم الأوجه
+    ctx.lineJoin = 'round';
+    for (let i = 0; i < polygons.length; i++) {
+      const poly = polygons[i];
+      const [p0, p1, p2, p3] = poly.pts;
+      ctx.beginPath();
+      ctx.moveTo(p0.sx, p0.sy);
+      ctx.lineTo(p1.sx, p1.sy);
+      ctx.lineTo(p2.sx, p2.sy);
+      ctx.lineTo(p3.sx, p3.sy);
+      ctx.closePath();
+
+      ctx.fillStyle = poly.fill;
+      ctx.fill();
+
+      // لمعة الأكريليك الخفيفة على الأوجه المواجهة للضوء
+      if (poly.gloss) {
+        const g = ctx.createLinearGradient(p0.sx, p0.sy, p2.sx, p2.sy);
+        g.addColorStop(0, 'rgba(255,255,255,0.22)');
+        g.addColorStop(0.5, 'rgba(255,255,255,0.03)');
+        g.addColorStop(1, 'rgba(255,255,255,0.14)');
+        ctx.fillStyle = g;
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = poly.edge;
+      ctx.lineWidth = 0.7;
+      ctx.stroke();
+    }
+
+    // 4. خطوط المقاسات ثلاثية الأبعاد (للوحدة المفردة)
+    if (this.showDimensions && this.dimSpec) {
+      this._drawDimensions(ctx, this.dimSpec, project);
+    }
+  }
+
+  _drawFloorGrid(ctx, b, project) {
+    const pad = 45;
+    const x0 = Math.floor((b.minX - pad) / 40) * 40;
+    const x1 = Math.ceil((b.maxX + pad) / 40) * 40;
+    const z0 = Math.floor((b.minZ - pad) / 40) * 40;
+    const z1 = Math.ceil((b.maxZ + pad) / 40) * 40;
+
+    // بلاطة أرضية خفيفة
+    const c0 = project(x0, 0, z0);
+    const c1 = project(x1, 0, z0);
+    const c2 = project(x1, 0, z1);
+    const c3 = project(x0, 0, z1);
+    ctx.beginPath();
+    ctx.moveTo(c0.sx, c0.sy);
+    ctx.lineTo(c1.sx, c1.sy);
+    ctx.lineTo(c2.sx, c2.sy);
+    ctx.lineTo(c3.sx, c3.sy);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
+    ctx.fill();
+
+    // خطوط شبكة كل 40 سم
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    for (let x = x0; x <= x1; x += 40) {
+      const a = project(x, 0, z0);
+      const c = project(x, 0, z1);
+      ctx.beginPath();
+      ctx.moveTo(a.sx, a.sy);
+      ctx.lineTo(c.sx, c.sy);
+      ctx.stroke();
+    }
+    for (let z = z0; z <= z1; z += 40) {
+      const a = project(x0, 0, z);
+      const c = project(x1, 0, z);
+      ctx.beginPath();
+      ctx.moveTo(a.sx, a.sy);
+      ctx.lineTo(c.sx, c.sy);
+      ctx.stroke();
+    }
+  }
+
+  _drawDimensions(ctx, dim, project) {
+    const hw = dim.width / 2;
+    const hd = dim.depth / 2;
+    const H = dim.height;
+
+    const drawDimLine = (pA, pB, label) => {
+      const a = project(...pA);
+      const b = project(...pB);
+      ctx.save();
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(a.sx, a.sy);
+      ctx.lineTo(b.sx, b.sy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // نقاط الطرفين
+      ctx.fillStyle = '#fbbf24';
+      [a, b].forEach((pt) => {
+        ctx.beginPath();
+        ctx.arc(pt.sx, pt.sy, 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // كبسولة النص
+      const mx = (a.sx + b.sx) / 2;
+      const my = (a.sy + b.sy) / 2;
+      ctx.font = '800 11px Cairo, system-ui, sans-serif';
+      const tw = ctx.measureText(label).width + 12;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === 'function') {
+        ctx.roundRect(mx - tw / 2, my - 10, tw, 20, 6);
+      } else {
+        ctx.rect(mx - tw / 2, my - 10, tw, 20);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#fef3c7';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, mx, my + 0.5);
+      ctx.restore();
+    };
+
+    // خط العرض بالأمام أسفل العلبة
+    drawDimLine([-hw, 0, hd + 18], [hw, 0, hd + 18], `عرض ${dim.width} سم`);
+    // خط الارتفاع بالجانب
+    drawDimLine([hw + 16, 0, hd], [hw + 16, H, hd], `ارتفاع ${dim.uprightH} سم`);
+    // خط العمق
+    drawDimLine([-hw - 14, 0, -hd], [-hw - 14, 0, hd], `عمق ${dim.depth} سم`);
+  }
+
+  /**
+   * حفظ صورة PNG عالية الجودة لمشاركتها مع الزبون
+   */
+  exportSnapshot(filename = 'design-3d.png') {
+    const link = document.createElement('a');
+    link.download = filename;
+    link.href = this.canvas.toDataURL('image/png');
+    link.click();
+  }
+}
+
+
+  // ===== app.js =====
+
+
+
+
+const STORAGE_STATE_KEY = 'acrylic_calc_current_v1';
+const STORAGE_ARCHIVE_KEY = 'acrylic_calc_archive_v1';
+const STORAGE_SETTINGS_KEY = 'acrylic_calc_settings_v1';
+
+const DEFAULT_SETTINGS = {
+  sheetLength: 244,
+  sheetWidth: 122,
+  boardThickness: 1.8,
+  kerf: 0.4,
+  sheetTrim: 0,
+  legHeight: 10,
+  prices: {
+    acrylic18: 2850,
+    counter18: 1250,
+    mdf18: 1150,
+    fiber6: 475
+  },
+  cutFeePerSheet: 60,
+  pvcPricePerMeter: 15,
+  legPrice: 15,
+  hingePrice: 25,
+  slidePrice: 120
+};
+
+function createDemoShopProject(settings) {
+  return {
+    id: 'demo_shop',
+    name: 'محل مستحضرات تجميل (4 حيطان)',
+    themeColor: 'glossWhite',
+    grainLock: false,
+    units: [
+      {
+        id: 'u1',
+        type: 'wall',
+        unitRole: 'standard',
+        colorFinish: 'project',
+        name: 'حائط 1 - يمين',
+        width: 290,
+        height: 240,
+        depth: 35,
+        material: 'acrylic18',
+        divMode: 'spacing',
+        colSpacing: 45,
+        rowSpacing: 40,
+        colsCount: 6,
+        rowsCount: 6,
+        modules: 1,
+        hasBack: true,
+        hasLegs: true,
+        deductLegs: false,
+        hasDoors: false,
+        hasDrawers: false,
+        drawerCount: 3,
+        doorMaterial: 'acrylic18',
+        doorHeight: 80,
+        doorCount: ''
+      },
+      {
+        id: 'u2',
+        type: 'wall',
+        unitRole: 'standard',
+        colorFinish: 'project',
+        name: 'حائط 2 - شمال',
+        width: 220,
+        height: 240,
+        depth: 35,
+        material: 'acrylic18',
+        divMode: 'spacing',
+        colSpacing: 45,
+        rowSpacing: 40,
+        colsCount: 5,
+        rowsCount: 6,
+        modules: 1,
+        hasBack: true,
+        hasLegs: true,
+        deductLegs: false,
+        hasDoors: false,
+        hasDrawers: false,
+        drawerCount: 3,
+        doorMaterial: 'acrylic18',
+        doorHeight: 80,
+        doorCount: ''
+      },
+      {
+        id: 'u3',
+        type: 'wall',
+        unitRole: 'standard',
+        colorFinish: 'project',
+        name: 'حائط 3 - وش المحل',
+        width: 300,
+        height: 240,
+        depth: 35,
+        material: 'acrylic18',
+        divMode: 'spacing',
+        colSpacing: 45,
+        rowSpacing: 40,
+        colsCount: 6,
+        rowsCount: 6,
+        modules: 1,
+        hasBack: true,
+        hasLegs: true,
+        deductLegs: false,
+        hasDoors: false,
+        hasDrawers: false,
+        drawerCount: 3,
+        doorMaterial: 'acrylic18',
+        doorHeight: 80,
+        doorCount: ''
+      },
+      {
+        id: 'u4',
+        type: 'wall',
+        unitRole: 'standard',
+        colorFinish: 'project',
+        name: 'حائط 4 - خلفي',
+        width: 180,
+        height: 240,
+        depth: 35,
+        material: 'acrylic18',
+        divMode: 'spacing',
+        colSpacing: 45,
+        rowSpacing: 40,
+        colsCount: 4,
+        rowsCount: 6,
+        modules: 1,
+        hasBack: true,
+        hasLegs: true,
+        deductLegs: false,
+        hasDoors: false,
+        hasDrawers: false,
+        drawerCount: 3,
+        doorMaterial: 'acrylic18',
+        doorHeight: 80,
+        doorCount: ''
+      }
+    ],
+    pricing: {
+      sheetPrices: { ...settings.prices },
+      cutFeePerSheet: settings.cutFeePerSheet,
+      transport: 500,
+      labor: 6000,
+      includePvc: true,
+      pvcMetersOverride: null,
+      pvcPricePerMeter: settings.pvcPricePerMeter,
+      includeAccessories: false,
+      legsCountOverride: null,
+      legPrice: settings.legPrice,
+      hingesCountOverride: null,
+      hingePrice: settings.hingePrice,
+      slidesCountOverride: null,
+      slidePrice: settings.slidePrice,
+      otherAccCost: 0
+    }
+  };
+}
+
+function createDemoKitchenProject(settings) {
+  return {
+    id: 'demo_kitchen',
+    name: 'مطبخ أكريليك مودرن (لونين: كابتشينو × أنثراسيت)',
+    themeColor: 'anthracite',
+    grainLock: false,
+    units: [
+      {
+        id: 'k1',
+        type: 'wall',
+        unitRole: 'kitchenTall',
+        colorFinish: 'anthracite',
+        name: 'دولاب فرن وخزين طويل',
+        width: 70,
+        height: 225,
+        depth: 60,
+        material: 'counter18',
+        divMode: 'count',
+        colSpacing: 65,
+        rowSpacing: 45,
+        colsCount: 1,
+        rowsCount: 5,
+        modules: 1,
+        hasBack: true,
+        hasLegs: true,
+        deductLegs: false,
+        hasDoors: true,
+        hasDrawers: false,
+        drawerCount: 0,
+        doorMaterial: 'acrylic18',
+        doorHeight: 225,
+        doorCount: 2
+      },
+      {
+        id: 'k2',
+        type: 'wall',
+        unitRole: 'kitchenBase',
+        colorFinish: 'anthracite',
+        name: 'علبة سفلية بضلف (حوض)',
+        width: 120,
+        height: 80,
+        depth: 58,
+        material: 'counter18',
+        divMode: 'count',
+        colSpacing: 60,
+        rowSpacing: 40,
+        colsCount: 2,
+        rowsCount: 2,
+        modules: 1,
+        hasBack: true,
+        hasLegs: true,
+        deductLegs: false,
+        hasDoors: true,
+        hasDrawers: false,
+        drawerCount: 0,
+        doorMaterial: 'acrylic18',
+        doorHeight: 80,
+        doorCount: 3
+      },
+      {
+        id: 'k3',
+        type: 'wall',
+        unitRole: 'kitchenBase',
+        colorFinish: 'anthracite',
+        name: 'وحدة 3 أدراج سفلية',
+        width: 80,
+        height: 80,
+        depth: 58,
+        material: 'counter18',
+        divMode: 'count',
+        colSpacing: 80,
+        rowSpacing: 40,
+        colsCount: 1,
+        rowsCount: 1,
+        modules: 1,
+        hasBack: true,
+        hasLegs: true,
+        deductLegs: false,
+        hasDoors: false,
+        hasDrawers: true,
+        drawerCount: 3,
+        doorMaterial: 'acrylic18',
+        doorHeight: 80,
+        doorCount: ''
+      },
+      {
+        id: 'k4',
+        type: 'wall',
+        unitRole: 'kitchenBase',
+        colorFinish: 'anthracite',
+        name: 'علبة سفلية يمين',
+        width: 100,
+        height: 80,
+        depth: 58,
+        material: 'counter18',
+        divMode: 'count',
+        colSpacing: 50,
+        rowSpacing: 40,
+        colsCount: 2,
+        rowsCount: 2,
+        modules: 1,
+        hasBack: true,
+        hasLegs: true,
+        deductLegs: false,
+        hasDoors: true,
+        hasDrawers: false,
+        drawerCount: 0,
+        doorMaterial: 'acrylic18',
+        doorHeight: 80,
+        doorCount: 2
+      },
+      {
+        id: 'k5',
+        type: 'wall',
+        unitRole: 'kitchenUpper',
+        colorFinish: 'cappuccino',
+        name: 'علبة علوية مطبقية',
+        width: 150,
+        height: 80,
+        depth: 35,
+        material: 'counter18',
+        divMode: 'count',
+        colSpacing: 50,
+        rowSpacing: 38,
+        colsCount: 2,
+        rowsCount: 2,
+        modules: 1,
+        hasBack: true,
+        hasLegs: false,
+        deductLegs: false,
+        hasDoors: true,
+        hasDrawers: false,
+        drawerCount: 0,
+        doorMaterial: 'acrylic18',
+        doorHeight: 80,
+        doorCount: 3
+      },
+      {
+        id: 'k6',
+        type: 'wall',
+        unitRole: 'kitchenUpper',
+        colorFinish: 'cappuccino',
+        name: 'علبة علوية يمين',
+        width: 150,
+        height: 80,
+        depth: 35,
+        material: 'counter18',
+        divMode: 'count',
+        colSpacing: 50,
+        rowSpacing: 38,
+        colsCount: 2,
+        rowsCount: 2,
+        modules: 1,
+        hasBack: true,
+        hasLegs: false,
+        deductLegs: false,
+        hasDoors: true,
+        hasDrawers: false,
+        drawerCount: 0,
+        doorMaterial: 'acrylic18',
+        doorHeight: 80,
+        doorCount: 3
+      }
+    ],
+    pricing: {
+      sheetPrices: { ...settings.prices },
+      cutFeePerSheet: settings.cutFeePerSheet,
+      transport: 600,
+      labor: 8500,
+      includePvc: true,
+      pvcMetersOverride: null,
+      pvcPricePerMeter: settings.pvcPricePerMeter,
+      includeAccessories: true,
+      legsCountOverride: null,
+      legPrice: settings.legPrice,
+      hingesCountOverride: null,
+      hingePrice: settings.hingePrice,
+      slidesCountOverride: null,
+      slidePrice: settings.slidePrice,
+      otherAccCost: 450
+    }
+  };
+}
+
+function createEmptyProject(settings) {
+  return {
+    id: `job_${Date.now()}`,
+    name: '',
+    themeColor: 'glossWhite',
+    grainLock: false,
+    units: [],
+    pricing: {
+      sheetPrices: { ...settings.prices },
+      cutFeePerSheet: settings.cutFeePerSheet,
+      transport: 400,
+      labor: 0,
+      includePvc: true,
+      pvcMetersOverride: null,
+      pvcPricePerMeter: settings.pvcPricePerMeter,
+      includeAccessories: false,
+      legsCountOverride: null,
+      legPrice: settings.legPrice,
+      hingesCountOverride: null,
+      hingePrice: settings.hingePrice,
+      slidesCountOverride: null,
+      slidePrice: settings.slidePrice,
+      otherAccCost: 0
+    }
+  };
+}
+
+// ==================== حالة التطبيق ====================
+let settings = loadSettings();
+let project = loadCurrentProject();
+let lastComputed = null;
+let mainViewer3D = null;
+let modalViewer3D = null;
+let selected3DTarget = 'room'; // 'room' أو unit.id
+let selected3DPalette = project.themeColor || 'glossWhite';
+
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
+    if (!raw) return structuredClone(DEFAULT_SETTINGS);
+    const parsed = JSON.parse(raw);
+    return {
+      ...DEFAULT_SETTINGS,
+      ...parsed,
+      prices: { ...DEFAULT_SETTINGS.prices, ...(parsed.prices || {}) }
+    };
+  } catch {
+    return structuredClone(DEFAULT_SETTINGS);
+  }
+}
+
+function saveSettingsToStorage() {
+  localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
+}
+
+function loadCurrentProject() {
+  try {
+    const raw = localStorage.getItem(STORAGE_STATE_KEY);
+    if (!raw) return createDemoShopProject(settings);
+    const parsed = JSON.parse(raw);
+    if (!parsed.pricing) parsed.pricing = createEmptyProject(settings).pricing;
+    if (!parsed.pricing.sheetPrices) parsed.pricing.sheetPrices = { ...settings.prices };
+    return parsed;
+  } catch {
+    return createDemoShopProject(settings);
+  }
+}
+
+function persistProject() {
+  localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(project));
+}
+
+function loadArchive() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_ARCHIVE_KEY) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function saveArchive(list) {
+  localStorage.setItem(STORAGE_ARCHIVE_KEY, JSON.stringify(list));
+}
+
+function fmtMoney(n) {
+  return `${Math.round(Number(n) || 0).toLocaleString('ar-EG')} ج`;
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+// ==================== الحساب الكامل للشغلانة ====================
+function recomputeAll() {
+  const gen = generateProjectPieces(project.units, settings);
+  const packedByMaterial = {};
+  let sheets18Count = 0;
+  let sheets6Count = 0;
+  let totalSheets = 0;
+  let sheetsCostTotal = 0;
+
+  const materialOrder = ['acrylic18', 'counter18', 'mdf18', 'fiber6'];
+  materialOrder.forEach((matId) => {
+    const pieces = gen.piecesByMaterial[matId] || [];
+    if (pieces.length === 0) return;
+
+    const allowRotate = matId === 'fiber6' ? true : !project.grainLock;
+    const packed = packMaterialPieces(pieces, {
+      sheetLength: settings.sheetLength,
+      sheetWidth: settings.sheetWidth,
+      sheetTrim: settings.sheetTrim,
+      kerf: settings.kerf,
+      allowRotate
+    });
+
+    const unitPrice = Number(project.pricing.sheetPrices[matId] ?? settings.prices[matId] ?? 0);
+    const subTotal = packed.sheetCount * unitPrice;
+
+    packedByMaterial[matId] = {
+      ...packed,
+      material: MATERIALS[matId],
+      unitPrice,
+      subTotal
+    };
+
+    if (matId === 'fiber6') sheets6Count += packed.sheetCount;
+    else sheets18Count += packed.sheetCount;
+
+    totalSheets += packed.sheetCount;
+    sheetsCostTotal += subTotal;
+
+    if (packed.unplaced.length > 0) {
+      gen.warnings.push(`تنبيه: يوجد ${packed.unplaced.length} قطعة من "${MATERIALS[matId].shortName}" أكبر من مقاس اللوح (${settings.sheetLength}×${settings.sheetWidth} سم).`);
+    }
+  });
+
+  // الشريط PVC
+  const pvcMeters = project.pricing.pvcMetersOverride !== null && project.pricing.pvcMetersOverride !== ''
+    ? Number(project.pricing.pvcMetersOverride)
+    : gen.pvcMetersWithWaste;
+  const pvcCost = project.pricing.includePvc
+    ? Math.round(pvcMeters * Number(project.pricing.pvcPricePerMeter || 0))
+    : 0;
+
+  // الإكسسوارات (اختياري)
+  const legsCount = project.pricing.legsCountOverride !== null && project.pricing.legsCountOverride !== ''
+    ? Number(project.pricing.legsCountOverride)
+    : gen.totalSuggestedLegs;
+  const hingesCount = project.pricing.hingesCountOverride !== null && project.pricing.hingesCountOverride !== ''
+    ? Number(project.pricing.hingesCountOverride)
+    : gen.totalSuggestedHinges;
+  const slidesCount = project.pricing.slidesCountOverride !== null && project.pricing.slidesCountOverride !== undefined && project.pricing.slidesCountOverride !== ''
+    ? Number(project.pricing.slidesCountOverride)
+    : (gen.totalSuggestedSlides || Number(project.pricing.slidesCount || 0));
+  const otherAcc = Number(project.pricing.otherAccCost || 0);
+
+  const accCost = project.pricing.includeAccessories
+    ? legsCount * Number(project.pricing.legPrice || 0) +
+      hingesCount * Number(project.pricing.hingePrice || 0) +
+      slidesCount * Number(project.pricing.slidePrice || 0) +
+      otherAcc
+    : 0;
+
+  const cuttingCost = totalSheets * Number(project.pricing.cutFeePerSheet || 0);
+  const transportCost = Number(project.pricing.transport || 0);
+  const laborCost = Number(project.pricing.labor || 0);
+
+  const extrasCost = cuttingCost + transportCost + pvcCost + accCost;
+  const directCost = sheetsCostTotal + extrasCost;
+  const grandTotal = directCost + laborCost;
+
+  lastComputed = {
+    gen,
+    packedByMaterial,
+    sheets18Count,
+    sheets6Count,
+    totalSheets,
+    sheetsCostTotal,
+    pvcMeters,
+    pvcCost,
+    legsCount,
+    hingesCount,
+    slidesCount,
+    accCost,
+    cuttingCost,
+    transportCost,
+    laborCost,
+    extrasCost,
+    directCost,
+    grandTotal
+  };
+
+  renderAll();
+  persistProject();
+}
+
+// ==================== تحديث الواجهة ====================
+function renderAll() {
+  renderHeaderStrip();
+  renderUnitsTab();
+  render3DTab();
+  renderCuttingTab();
+  renderPricingTab();
+  renderSettingsTab();
+}
+
+function renderHeaderStrip() {
+  document.getElementById('projectName').value = project.name || '';
+  document.getElementById('hdrSheets18').textContent = `${lastComputed.sheets18Count} لوح`;
+  document.getElementById('hdrSheets6').textContent = `${lastComputed.sheets6Count} لوح`;
+  document.getElementById('hdrGrandTotal').textContent = fmtMoney(lastComputed.grandTotal);
+}
+
+function buildSwatchRowHtml(activeKey, attrName) {
+  const swatchItems = [
+    { key: 'auto', name: 'تلقائي', swatch: 'linear-gradient(135deg,#f8fafc,#d4a373)' },
+    ...Object.entries(FINISH_PALETTES).map(([key, p]) => ({ key, name: p.name, swatch: p.swatch }))
+  ];
+  return swatchItems
+    .map(
+      (s) => `
+      <button type="button" class="swatch-btn ${activeKey === s.key ? 'active' : ''}" ${attrName}="${s.key}">
+        <span class="swatch-dot" style="background:${s.swatch}"></span>
+        <span>${s.name}</span>
+      </button>
+    `
+    )
+    .join('');
+}
+
+function renderUnitsTab() {
+  const pal = FINISH_PALETTES[selected3DPalette];
+  const dot = document.getElementById('activeColorDot');
+  const nameEl = document.getElementById('activeColorName');
+  if (dot) dot.style.background = pal ? pal.swatch : 'linear-gradient(135deg,#f8fafc,#d4a373)';
+  if (nameEl) nameEl.textContent = pal ? pal.name.split(' ')[0] : 'تلقائي';
+
+  const countBadge = document.getElementById('unitsCountBadge');
+  if (countBadge) countBadge.textContent = project.units.length;
+
+  const colorGrid = document.getElementById('colorModalGrid');
+  if (colorGrid) {
+    const items = [
+      { key: 'auto', name: 'تلقائي حسب الخامة', swatch: 'linear-gradient(135deg,#f8fafc,#d4a373)' },
+      ...Object.entries(FINISH_PALETTES).map(([key, p]) => ({ key, name: p.name, swatch: p.swatch }))
+    ];
+    colorGrid.innerHTML = items
+      .map(
+        (s) => `
+        <button type="button" class="color-card-btn ${selected3DPalette === s.key ? 'active' : ''}" data-job-palette="${s.key}">
+          <span class="color-card-dot" style="background:${s.swatch}"></span>
+          <span>${s.name}</span>
+        </button>
+      `
+      )
+      .join('');
+  }
+
+  const container = document.getElementById('unitsContainer');
+  if (project.units.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state" style="padding:18px 8px">
+        <div style="font-size:32px">📐</div>
+        <p style="margin:4px 0 0;font-size:13.5px">اضغط على <strong>"🏪 حائط محل"</strong> أو <strong>"🍳 علبة مطبخ"</strong> فوق عشان تبدأ.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = project.units
+    .map((u, idx) => {
+      const mat = MATERIALS[u.material] || MATERIALS.counter18;
+      if (u.type === 'custom') {
+        return `
+          <div class="unit-compact-card">
+            <div class="unit-compact-left">
+              <div class="unit-compact-ico" style="background:#fef3c7">📐</div>
+              <div style="min-width:0">
+                <div class="unit-compact-title">${u.name || `قطعة ${idx + 1}`}</div>
+                <div class="unit-compact-sub">${u.length}×${u.width} سم × ${u.qty} • ${mat.shortName}</div>
+              </div>
+            </div>
+            <div class="unit-icon-actions">
+              <button class="mini-ico-btn" style="background:#e0f2fe" data-edit-unit="${u.id}" title="تعديل">✏️</button>
+              <button class="mini-ico-btn" style="background:#fee2e2" data-del-unit="${u.id}" title="حذف">🗑️</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const m = computeWallMetrics(u, settings);
+      const ico = u.hasDrawers
+        ? '🗄️'
+        : u.unitRole === 'kitchenUpper'
+          ? '⬆️'
+          : u.unitRole === 'kitchenBase'
+            ? '🍳'
+            : u.unitRole === 'kitchenTall'
+              ? '🚪'
+              : '🏪';
+      const icoBg = u.unitRole && u.unitRole !== 'standard' ? '#ffedd5' : '#e0f2fe';
+      const extraTag = m.drawerCount > 0
+        ? `${m.drawerCount} أدراج`
+        : u.hasDoors
+          ? `${m.doorCount} ضلفة`
+          : `${m.cols}×${m.rows} خانة`;
+
+      return `
+        <div class="unit-compact-card">
+          <div class="unit-compact-left">
+            <div class="unit-compact-ico" style="background:${icoBg}">${ico}</div>
+            <div style="min-width:0">
+              <div class="unit-compact-title">${u.name || `حائط ${idx + 1}`}</div>
+              <div class="unit-compact-sub">${m.W}×${m.H}×${m.D} سم • ${extraTag} • ${mat.shortName}</div>
+            </div>
+          </div>
+          <div class="unit-icon-actions">
+            <button class="mini-ico-btn" style="background:#ede9fe" data-view-3d="${u.id}" title="عرض 3D">🧊</button>
+            <button class="mini-ico-btn" style="background:#e0f2fe" data-edit-unit="${u.id}" title="تعديل">✏️</button>
+            <button class="mini-ico-btn" style="background:#fee2e2" data-del-unit="${u.id}" title="حذف">🗑️</button>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+function render3DTab() {
+  const pillsEl = document.getElementById('viewer3dTargetPills');
+  const swatchesEl = document.getElementById('viewer3dSwatches');
+  if (!pillsEl || !swatchesEl) return;
+
+  const walls = project.units.filter((u) => u.type !== 'custom');
+  if (selected3DTarget !== 'room' && !project.units.some((u) => u.id === selected3DTarget)) {
+    selected3DTarget = walls.length > 0 ? walls[0].id : 'room';
+  }
+  if (selected3DTarget === 'room' && walls.length === 1) {
+    // لو حائط واحد فقط اعرضه مباشرة بالمقاسات
+    selected3DTarget = walls[0].id;
+  }
+
+  let pillsHtml = '';
+  const isKitchen = walls.some((u) => u.unitRole === 'kitchenBase' || u.unitRole === 'kitchenUpper' || u.unitRole === 'kitchenTall');
+  if (walls.length > 1) {
+    pillsHtml += `<button class="chip-btn ${selected3DTarget === 'room' ? 'active' : ''}" data-3d-target="room">${isKitchen ? '🍳 المطبخ كامل' : '🏪 المحل كامل'} (${walls.length})</button>`;
+  }
+  project.units.forEach((u, idx) => {
+    const label = u.name?.trim() || `حائط ${idx + 1}`;
+    pillsHtml += `<button class="chip-btn ${selected3DTarget === u.id ? 'active' : ''}" data-3d-target="${u.id}">${label}</button>`;
+  });
+  pillsEl.innerHTML = pillsHtml || '<span style="font-size:13px;color:#64748b">أضف حائط أولاً لمشاهدته 3D</span>';
+
+  swatchesEl.innerHTML = buildSwatchRowHtml(selected3DPalette, 'data-3d-palette');
+
+  refreshMain3DScene();
+}
+
+function refreshMain3DScene() {
+  if (!mainViewer3D) return;
+  const tabEl = document.getElementById('tab-3d');
+  if (!tabEl || !tabEl.classList.contains('active')) return;
+
+  mainViewer3D.setPalette(selected3DPalette);
+  let hasMovable = false;
+  if (selected3DTarget === 'room') {
+    hasMovable = project.units.some((u) => u.hasDoors || u.hasDrawers);
+    mainViewer3D.loadShopRoom(project.units, settings);
+  } else {
+    const u = project.units.find((x) => x.id === selected3DTarget);
+    if (u) {
+      hasMovable = Boolean(u.hasDoors || u.hasDrawers);
+      mainViewer3D.loadSingleUnit(u, settings);
+    } else {
+      hasMovable = project.units.some((x) => x.hasDoors || x.hasDrawers);
+      mainViewer3D.loadShopRoom(project.units, settings);
+    }
+  }
+  const mainOpenBtn = document.getElementById('btnToggleOpenMain');
+  if (mainOpenBtn) {
+    mainOpenBtn.classList.toggle('hidden', !hasMovable);
+    mainOpenBtn.classList.toggle('is-open', mainViewer3D.isOpen);
+    mainOpenBtn.textContent = mainViewer3D.isOpen ? '🔒 قفل الضلف والأدراج' : '🚪 فتح الضلف والأدراج';
+  }
+}
+
+function renderCuttingTab() {
+  document.getElementById('chkGrainLock').checked = Boolean(project.grainLock);
+
+  const warnBox = document.getElementById('warningsContainer');
+  warnBox.innerHTML = lastComputed.gen.warnings
+    .map((w) => `<div class="warning-box">⚠️ ${w}</div>`)
+    .join('');
+
+  const summaryGrid = document.getElementById('materialSummaryGrid');
+  const diagramsEl = document.getElementById('sheetsDiagramsContainer');
+  const tablesEl = document.getElementById('cutListTablesContainer');
+
+  const matIds = Object.keys(lastComputed.packedByMaterial);
+  if (matIds.length === 0) {
+    summaryGrid.innerHTML = '';
+    diagramsEl.innerHTML = '<div class="empty-state"><p>أضف حائط أو قطعة أولاً عشان تظهر رسومات التقطيع هنا.</p></div>';
+    tablesEl.innerHTML = '';
+    return;
+  }
+
+  summaryGrid.innerHTML =
+    matIds
+      .map((matId) => {
+        const res = lastComputed.packedByMaterial[matId];
+        return `
+          <div class="mat-stat-card" style="border-right-color:${res.material.color}">
+            <div class="mat-stat-name">${res.material.name}</div>
+            <div class="mat-stat-sheets">${res.sheetCount} <span style="font-size:14px;font-weight:700">لوح</span></div>
+            <div class="mat-stat-sub">هالك: ${res.wastePercent}% | ${fmtMoney(res.subTotal)}</div>
+          </div>
+        `;
+      })
+      .join('') +
+    `
+      <div class="mat-stat-card" style="border-right-color:#0f172a">
+        <div class="mat-stat-name">شريط PVC (الوش)</div>
+        <div class="mat-stat-sheets">${lastComputed.gen.pvcMetersWithWaste} <span style="font-size:14px;font-weight:700">متر</span></div>
+        <div class="mat-stat-sub">صافي ${lastComputed.gen.pvcMetersExact} م + 5% هالك</div>
+      </div>
+    `;
+
+  let diagramsHtml = '';
+  let globalIdx = 0;
+  matIds.forEach((matId) => {
+    const res = lastComputed.packedByMaterial[matId];
+    res.sheets.forEach((sheet) => {
+      diagramsHtml += renderSheetSVG(sheet, res.material, `${matId}_${globalIdx++}`);
+    });
+  });
+  diagramsEl.innerHTML = diagramsHtml;
+
+  let tablesHtml = '';
+  matIds.forEach((matId) => {
+    const mat = MATERIALS[matId];
+    const rows = lastComputed.gen.cutListByMaterial[matId] || [];
+    const totalPieces = rows.reduce((acc, r) => acc + r.qty, 0);
+    tablesHtml += `
+      <div style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <strong style="color:${mat.badgeText};background:${mat.badgeBg};padding:3px 10px;border-radius:8px;font-size:13px">${mat.name}</strong>
+          <span style="font-size:12px;color:#64748b">إجمالي ${totalPieces} قطعة</span>
+        </div>
+        <table class="cut-table">
+          <thead>
+            <tr>
+              <th>الوحدة / النوع</th>
+              <th style="text-align:center">المقاس (سم)</th>
+              <th style="text-align:center">العدد</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows
+              .map(
+                (r) => `
+              <tr>
+                <td><strong>${r.unitName}</strong><br><span style="font-size:11.5px;color:#64748b">${r.roleLabel}</span></td>
+                <td class="num">${r.length} × ${r.width}</td>
+                <td class="num">${r.qty}</td>
+              </tr>
+            `
+              )
+              .join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  });
+  tablesEl.innerHTML = tablesHtml;
+}
+
+function renderPricingTab() {
+  document.getElementById('prTotalSheetsCount').textContent = lastComputed.totalSheets;
+  document.getElementById('prSheetsSubtotal').textContent = fmtMoney(lastComputed.sheetsCostTotal);
+  document.getElementById('prExtrasSubtotal').textContent = fmtMoney(lastComputed.extrasCost);
+  document.getElementById('prDirectCost').textContent = fmtMoney(lastComputed.directCost);
+  document.getElementById('prLaborDisplay').textContent = fmtMoney(lastComputed.laborCost);
+  document.getElementById('prGrandTotal').textContent = fmtMoney(lastComputed.grandTotal);
+
+  const matIds = Object.keys(lastComputed.packedByMaterial);
+  const rowsEl = document.getElementById('pricingSheetsRows');
+  if (matIds.length === 0) {
+    rowsEl.innerHTML = '<div style="color:#64748b;font-size:13px">لا توجد ألواح محسوبة بعد.</div>';
+  } else {
+    rowsEl.innerHTML = matIds
+      .map((matId) => {
+        const res = lastComputed.packedByMaterial[matId];
+        return `
+          <div class="price-row">
+            <div>
+              <span class="price-row-label">${res.material.name}</span>
+              <span class="price-row-sub">${res.sheetCount} لوح × ${res.unitPrice} ج = <strong>${fmtMoney(res.subTotal)}</strong></span>
+            </div>
+            <input type="number" inputmode="decimal" class="price-input-inline sheet-price-input"
+              data-mat-price="${matId}" value="${res.unitPrice}" min="0" />
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  document.getElementById('inCutFeePerSheet').value = project.pricing.cutFeePerSheet ?? 60;
+  document.getElementById('prCuttingSub').textContent = `${lastComputed.totalSheets} لوح × ${project.pricing.cutFeePerSheet || 0} ج = ${fmtMoney(lastComputed.cuttingCost)}`;
+  document.getElementById('inTransport').value = project.pricing.transport ?? 0;
+  document.getElementById('inLabor').value = project.pricing.labor ?? 0;
+
+  // PVC
+  const chkPvc = document.getElementById('chkIncludePvc');
+  chkPvc.checked = Boolean(project.pricing.includePvc);
+  document.getElementById('pvcBody').classList.toggle('hidden', !chkPvc.checked);
+  document.getElementById('pvcHintSub').textContent = chkPvc.checked
+    ? `${lastComputed.pvcMeters} متر × ${project.pricing.pvcPricePerMeter} ج = ${fmtMoney(lastComputed.pvcCost)}`
+    : 'غير مضاف للتسعيرة';
+  document.getElementById('inPvcMeters').value = lastComputed.pvcMeters;
+  document.getElementById('inPvcPrice').value = project.pricing.pvcPricePerMeter ?? 15;
+
+  // الإكسسوارات الاختيارية
+  const chkAcc = document.getElementById('chkIncludeAcc');
+  chkAcc.checked = Boolean(project.pricing.includeAccessories);
+  document.getElementById('accBody').classList.toggle('hidden', !chkAcc.checked);
+  document.getElementById('accLegsHint').textContent = `مقترح حسب القوائم: ${lastComputed.gen.totalSuggestedLegs} رجل`;
+  document.getElementById('accHingesHint').textContent = `مقترح حسب الضلف: ${lastComputed.gen.totalSuggestedHinges} مفصلة`;
+  document.getElementById('accSlidesHint').textContent = `مقترح حسب الأدراج: ${lastComputed.gen.totalSuggestedSlides} طقم`;
+
+  document.getElementById('inLegsCount').value = lastComputed.legsCount;
+  document.getElementById('inLegPrice').value = project.pricing.legPrice ?? 15;
+  document.getElementById('inHingesCount').value = lastComputed.hingesCount;
+  document.getElementById('inHingePrice').value = project.pricing.hingePrice ?? 25;
+  document.getElementById('inSlidesCount').value = lastComputed.slidesCount;
+  document.getElementById('inSlidePrice').value = project.pricing.slidePrice ?? 120;
+  document.getElementById('inOtherAcc').value = project.pricing.otherAccCost ?? 0;
+}
+
+function renderSettingsTab() {
+  document.getElementById('setSheetLength').value = settings.sheetLength;
+  document.getElementById('setSheetWidth').value = settings.sheetWidth;
+  document.getElementById('setBoardThickness').value = settings.boardThickness;
+  document.getElementById('setKerf').value = settings.kerf;
+  document.getElementById('setTrim').value = settings.sheetTrim;
+
+  document.getElementById('setPriceAcrylic').value = settings.prices.acrylic18;
+  document.getElementById('setPriceCounter').value = settings.prices.counter18;
+  document.getElementById('setPriceMdf').value = settings.prices.mdf18;
+  document.getElementById('setPriceFiber').value = settings.prices.fiber6;
+
+  const list = loadArchive();
+  const container = document.getElementById('savedProjectsList');
+  if (list.length === 0) {
+    container.innerHTML = '<div style="font-size:13px;color:#64748b">لسه مفيش شغلانات محفوظة. اضغط زرار "💾 حفظ" فوق عشان تحفظ أي شغلانة هنا.</div>';
+    return;
+  }
+
+  container.innerHTML = list
+    .map(
+      (item) => `
+      <div class="project-item">
+        <div>
+          <div class="project-item-title">${item.name || 'شغلانة بدون اسم'}</div>
+          <div class="project-item-meta">${item.units.length} وحدة | ${item.savedAt || ''} | ${fmtMoney(item.summaryTotal || 0)}</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-edit-soft" data-load-proj="${item.id}">فتح</button>
+          <button class="btn btn-danger-soft" data-del-proj="${item.id}">حذف</button>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+}
+
+// ==================== نافذة الحائط (Wall Modal) ====================
+let currentDivMode = 'spacing';
+
+function setDivMode(mode) {
+  currentDivMode = mode;
+  document.querySelectorAll('#divModeSegmented button').forEach((b) => {
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  document.getElementById('divSpacingBox').classList.toggle('hidden', mode !== 'spacing');
+  document.getElementById('divCountBox').classList.toggle('hidden', mode !== 'count');
+  updateWallModalPreview();
+}
+
+function getWallFormDraft() {
+  const hasDrawers = document.getElementById('wfHasDrawers').checked;
+  const hasDoors = !hasDrawers && document.getElementById('wfHasDoors').checked;
+  return {
+    type: 'wall',
+    unitRole: document.getElementById('wfUnitRole').value || 'standard',
+    colorFinish: document.getElementById('wfColorFinish').value || 'project',
+    name: document.getElementById('wfName').value.trim() || 'حائط',
+    material: document.getElementById('wfMaterial').value,
+    width: Number(document.getElementById('wfWidth').value) || 200,
+    height: Number(document.getElementById('wfHeight').value) || 240,
+    depth: Number(document.getElementById('wfDepth').value) || 35,
+    divMode: currentDivMode,
+    colSpacing: Number(document.getElementById('wfColSpacing').value) || 45,
+    rowSpacing: Number(document.getElementById('wfRowSpacing').value) || 40,
+    colsCount: Number(document.getElementById('wfColsCount').value) || 4,
+    rowsCount: Number(document.getElementById('wfRowsCount').value) || 6,
+    modules: Number(document.getElementById('wfModules').value) || 1,
+    hasBack: document.getElementById('wfHasBack').checked,
+    hasLegs: document.getElementById('wfHasLegs').checked,
+    deductLegs: document.getElementById('wfDeductLegs').checked,
+    hasDoors,
+    hasDrawers,
+    drawerCount: Number(document.getElementById('wfDrawerCount').value) || 3,
+    doorMaterial: hasDrawers
+      ? document.getElementById('wfDrawerMatMirror').value
+      : document.getElementById('wfDoorMaterial').value,
+    doorHeight: Number(document.getElementById('wfDoorHeight').value) || 80,
+    doorCount: document.getElementById('wfDoorCount').value
+  };
+}
+
+function updateWallModalPreview() {
+  const draft = getWallFormDraft();
+  const m = computeWallMetrics(draft, settings);
+  const el = document.getElementById('wfLivePreview');
+  el.innerHTML = `
+    ${m.drawerCount > 0
+      ? `علبة أدراج: <strong>${m.drawerCount} أدراج</strong> — وش الدرج: <strong>${m.drawerFrontW} × ${m.drawerFrontH} سم</strong> (يحتاج ${m.suggestedSlides} طقم مجرى)`
+      : `التقسيمة: <strong>${m.cols} أعمدة × ${m.rows} صفوف</strong> — صافي الخانة: <strong>${m.bayWidth} × ${m.clearRowHeight} سم</strong><br>القطع: <strong>${m.uprightsCount}</strong> قائم واقف (${m.uprightH}×${m.D}) + <strong>${m.totalHorizontalPieces}</strong> رف/سقف/أرضية (${m.bayWidth}×${m.D})`
+    }
+    ${draft.hasDoors && m.drawerCount === 0 ? `<br>الضلف: <strong>${m.doorCount}</strong> ضلفة (${m.doorH}×${m.doorW} سم) — <strong>${m.suggestedHinges}</strong> مفصلة` : ''}
+  `;
+  if (modalViewer3D && document.getElementById('wallModal').classList.contains('open')) {
+    modalViewer3D.setPalette(selected3DPalette);
+    modalViewer3D.loadSingleUnit(draft, settings);
+    const modalBtn = document.getElementById('btnToggleOpenModal');
+    if (modalBtn) {
+      const hasMovable = draft.hasDoors || draft.hasDrawers;
+      modalBtn.classList.toggle('hidden', !hasMovable);
+    }
+  }
+}
+
+function openWallModal(unit = null) {
+  const isEdit = Boolean(unit);
+  document.getElementById('wallModalTitle').textContent = isEdit ? 'تعديل الحائط / العلبة' : 'إضافة حائط / علبة مطبخ أو محل';
+  document.getElementById('wfId').value = unit ? unit.id : '';
+  document.getElementById('wfUnitRole').value = unit ? unit.unitRole || 'standard' : 'standard';
+  document.getElementById('wfColorFinish').value = unit ? unit.colorFinish || 'project' : 'project';
+  document.getElementById('wfName').value = unit ? unit.name : `وحدة ${project.units.length + 1}`;
+  document.getElementById('wfMaterial').value = unit ? unit.material : 'acrylic18';
+  document.getElementById('wfWidth').value = unit ? unit.width : 240;
+  document.getElementById('wfHeight').value = unit ? unit.height : 240;
+  document.getElementById('wfDepth').value = unit ? unit.depth : 35;
+  document.getElementById('wfColSpacing').value = unit ? unit.colSpacing : 45;
+  document.getElementById('wfRowSpacing').value = unit ? unit.rowSpacing : 40;
+  document.getElementById('wfColsCount').value = unit ? unit.colsCount : 5;
+  document.getElementById('wfRowsCount').value = unit ? unit.rowsCount : 6;
+  document.getElementById('wfModules').value = unit ? unit.modules || 1 : 1;
+  document.getElementById('wfHasBack').checked = unit ? Boolean(unit.hasBack) : true;
+  document.getElementById('wfHasLegs').checked = unit ? Boolean(unit.hasLegs) : true;
+  document.getElementById('wfDeductLegs').checked = unit ? Boolean(unit.deductLegs) : false;
+  document.getElementById('wfHasDoors').checked = unit ? Boolean(unit.hasDoors) : false;
+  document.getElementById('wfHasDrawers').checked = unit ? Boolean(unit.hasDrawers) : false;
+  document.getElementById('wfDrawerCount').value = unit ? unit.drawerCount || 3 : 3;
+  document.getElementById('wfDoorMaterial').value = unit ? unit.doorMaterial || 'acrylic18' : 'acrylic18';
+  document.getElementById('wfDrawerMatMirror').value = unit ? unit.doorMaterial || 'acrylic18' : 'acrylic18';
+  document.getElementById('wfDoorHeight').value = unit ? unit.doorHeight || 80 : 80;
+  document.getElementById('wfDoorCount').value = unit ? unit.doorCount || '' : '';
+  document.getElementById('wfDoorsBox').classList.toggle('hidden', !document.getElementById('wfHasDoors').checked);
+  document.getElementById('wfDrawersBox').classList.toggle('hidden', !document.getElementById('wfHasDrawers').checked);
+
+  setDivMode(unit ? unit.divMode || 'spacing' : 'spacing');
+  document.getElementById('wallModal').classList.add('open');
+  requestAnimationFrame(() => {
+    if (modalViewer3D) {
+      modalViewer3D.isOpen = false;
+      modalViewer3D.openProgress = 0;
+      const modalBtn = document.getElementById('btnToggleOpenModal');
+      if (modalBtn) {
+        modalBtn.classList.remove('is-open');
+        modalBtn.textContent = '🚪 فتح الضلف/الأدراج';
+      }
+      modalViewer3D.setCameraPreset('iso');
+      updateWallModalPreview();
+    }
+  });
+}
+
+function openCustomModal(unit = null) {
+  document.getElementById('customModalTitle').textContent = unit ? 'تعديل قطعة مخصصة' : 'إضافة قطعة مخصصة';
+  document.getElementById('cfId').value = unit ? unit.id : '';
+  document.getElementById('cfName').value = unit ? unit.name : '';
+  document.getElementById('cfMaterial').value = unit ? unit.material : 'acrylic18';
+  document.getElementById('cfLength').value = unit ? unit.length : 120;
+  document.getElementById('cfWidth').value = unit ? unit.width : 50;
+  document.getElementById('cfQty').value = unit ? unit.qty : 1;
+  document.getElementById('cfEdges').value = unit ? unit.edgeSides ?? 1 : 1;
+  document.getElementById('customModal').classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// ==================== نصوص النسخ والمشاركة للواتساب ====================
+function buildCustomerQuoteText() {
+  const title = project.name?.trim() || 'عرض سعر تنفيذ أعمال أكريليك وأخشاب';
+  const lines = [];
+  const themeLabel = FINISH_PALETTES[selected3DPalette]?.name;
+  lines.push(`📋 *عرض سعر: ${title}*`);
+  if (themeLabel) lines.push(`🎨 *لون الأكريليك الأساسي:* ${themeLabel}`);
+  lines.push(`━━━━━━━━━━━━━━`);
+  lines.push(`📏 *تفاصيل الوحدات والمقاسات:*`);
+
+  project.units.forEach((u, i) => {
+    const mat = MATERIALS[u.material]?.name || '';
+    if (u.type === 'custom') {
+      lines.push(`${i + 1}) ${u.name}: ${u.length}×${u.width} سم (${u.qty} قطعة) - ${mat}`);
+    } else {
+      const m = computeWallMetrics(u, settings);
+      const uCol = u.colorFinish && u.colorFinish !== 'project' && FINISH_PALETTES[u.colorFinish]
+        ? ` (لون: ${FINISH_PALETTES[u.colorFinish].name})`
+        : '';
+      const frontDesc = m.drawerCount > 0
+        ? ` + ${m.drawerCount} أدراج`
+        : (u.hasDoors ? ` + ${m.doorCount} ضلفة` : '');
+      lines.push(
+        `${i + 1}) ${u.name}: عرض ${m.W} × ارتفاع ${m.H} × عمق ${m.D} سم - ${mat}${frontDesc}${uCol}${u.hasBack ? ' + ضهر فايبر 6مم' : ''}`
+      );
+    }
+  });
+
+  lines.push(``);
+  lines.push(`🪵 *الخامات والألواح المطلوبة:*`);
+  Object.keys(lastComputed.packedByMaterial).forEach((matId) => {
+    const res = lastComputed.packedByMaterial[matId];
+    lines.push(`• ${res.material.name}: ${res.sheetCount} لوح`);
+  });
+
+  if (project.pricing.includePvc) {
+    lines.push(`• شريط PVC للتقفيل: ${lastComputed.pvcMeters} متر`);
+  }
+  if (project.pricing.includeAccessories) {
+    const accParts = [];
+    if (lastComputed.legsCount > 0) accParts.push(`${lastComputed.legsCount} رجل 10سم`);
+    if (lastComputed.hingesCount > 0) accParts.push(`${lastComputed.hingesCount} مفصلة`);
+    if (lastComputed.slidesCount > 0) accParts.push(`${lastComputed.slidesCount} طقم مجرى`);
+    if (accParts.length) lines.push(`• الإكسسوارات: ${accParts.join(' + ')}`);
+  }
+
+  lines.push(`━━━━━━━━━━━━━━`);
+  lines.push(`💰 *الإجمالي شامل الخامات والتقطيع والنقل والتنفيذ:*`);
+  lines.push(`✅ *${fmtMoney(lastComputed.grandTotal)}*`);
+  return lines.join('\n');
+}
+
+function buildWorkshopCutListText() {
+  const title = project.name?.trim() || 'شغلانة ورشة';
+  const lines = [];
+  lines.push(`🪚 *قائمة التقطيع للورشة — ${title}*`);
+  lines.push(`مقاس اللوح: ${settings.sheetLength}×${settings.sheetWidth} سم | سلاح: ${settings.kerf} سم`);
+  lines.push(`━━━━━━━━━━━━━━`);
+
+  Object.keys(lastComputed.packedByMaterial).forEach((matId) => {
+    const res = lastComputed.packedByMaterial[matId];
+    lines.push(`\n📦 *${res.material.name} (${res.sheetCount} لوح - هالك ${res.wastePercent}%):*`);
+    const rows = lastComputed.gen.cutListByMaterial[matId] || [];
+    rows.forEach((r) => {
+      lines.push(`• ${r.length} × ${r.width} سم  ←  العدد: ${r.qty}  (${r.unitName} - ${r.roleLabel})`);
+    });
+  });
+
+  lines.push(`\n📏 شريط PVC مطلوب: ${lastComputed.gen.pvcMetersWithWaste} متر`);
+  return lines.join('\n');
+}
+
+async function copyText(text, successMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(successMsg);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(successMsg);
+  }
+}
+
+// ==================== الأحداث والتفاعلات ====================
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === tabId));
+  document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabId));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (tabId === 'tab-3d') {
+    requestAnimationFrame(() => refreshMain3DScene());
+  }
+}
+
+function bindEvents() {
+  // Bottom nav
+  document.querySelectorAll('.nav-btn').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  // Project Name
+  document.getElementById('projectName').addEventListener('input', (e) => {
+    project.name = e.target.value;
+    persistProject();
+  });
+
+  // Header buttons
+  document.getElementById('btnNewJob').addEventListener('click', () => {
+    if (project.units.length > 0 && !confirm('عايز تبدأ شغلانة جديدة فاضية؟ (لو عايز تحتفظ بالشغلانة الحالية اضغط حفظ الأول)')) {
+      return;
+    }
+    project = createEmptyProject(settings);
+    recomputeAll();
+    switchTab('tab-job');
+    showToast('تم فتح شغلانة جديدة');
+  });
+
+  document.getElementById('btnSaveJob').addEventListener('click', () => {
+    if (project.units.length === 0) {
+      showToast('أضف حائط واحد على الأقل قبل الحفظ');
+      return;
+    }
+    const list = loadArchive();
+    const record = structuredClone(project);
+    if (!record.name?.trim()) record.name = `شغلانة ${new Date().toLocaleDateString('ar-EG')}`;
+    record.id = record.id || `job_${Date.now()}`;
+    record.savedAt = new Date().toLocaleDateString('ar-EG');
+    record.summaryTotal = lastComputed.grandTotal;
+
+    const existingIdx = list.findIndex((x) => x.id === record.id);
+    if (existingIdx >= 0) list[existingIdx] = record;
+    else list.unshift(record);
+
+    saveArchive(list);
+    renderSettingsTab();
+    showToast('تم حفظ الشغلانة في الأرشيف ✅');
+  });
+
+  // Dashboard Icon Tiles
+  document.getElementById('btnTileShopWall').addEventListener('click', () => openWallModal(null));
+  document.getElementById('btnTileKitchen').addEventListener('click', () => {
+    openWallModal(null);
+    const kBtn = document.querySelector('[data-preset="kitchenBase"]');
+    if (kBtn) kBtn.click();
+  });
+  document.getElementById('btnTileCustom').addEventListener('click', () => openCustomModal(null));
+  document.getElementById('btnTile3D').addEventListener('click', () => switchTab('tab-3d'));
+  document.getElementById('btnTileCutting').addEventListener('click', () => switchTab('tab-cutting'));
+  document.getElementById('btnTilePricing').addEventListener('click', () => switchTab('tab-pricing'));
+
+  document.getElementById('btnOpenColorModal').addEventListener('click', () => {
+    document.getElementById('colorModal').classList.add('open');
+  });
+
+  document.getElementById('colorModalGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-job-palette]');
+    if (!btn) return;
+    selected3DPalette = btn.getAttribute('data-job-palette');
+    project.themeColor = selected3DPalette;
+    persistProject();
+    closeModal('colorModal');
+    renderUnitsTab();
+    render3DTab();
+    const label = FINISH_PALETTES[selected3DPalette]?.name || 'تلقائي حسب الخامة';
+    showToast(`تم اختيار اللون: ${label} 🎨`);
+  });
+
+  // 3D Tab controls
+  document.getElementById('viewer3dTargetPills').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-3d-target]');
+    if (!btn) return;
+    selected3DTarget = btn.getAttribute('data-3d-target');
+    render3DTab();
+    if (mainViewer3D) {
+      mainViewer3D.setCameraPreset('iso');
+      refreshMain3DScene();
+    }
+  });
+
+  document.getElementById('viewer3dSwatches').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-3d-palette]');
+    if (!btn) return;
+    selected3DPalette = btn.getAttribute('data-3d-palette');
+    project.themeColor = selected3DPalette;
+    persistProject();
+    renderUnitsTab();
+    render3DTab();
+  });
+
+  document.querySelectorAll('[data-cam-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (mainViewer3D) mainViewer3D.setCameraPreset(btn.dataset.camPreset);
+    });
+  });
+
+  document.getElementById('btn3DZoomIn').addEventListener('click', () => {
+    if (mainViewer3D) mainViewer3D.adjustZoom(0.18);
+  });
+
+  document.getElementById('btn3DZoomOut').addEventListener('click', () => {
+    if (mainViewer3D) mainViewer3D.adjustZoom(-0.18);
+  });
+
+  document.getElementById('btnToggleOpenMain').addEventListener('click', () => {
+    if (!mainViewer3D) return;
+    const isOpen = mainViewer3D.toggleOpen();
+    const btn = document.getElementById('btnToggleOpenMain');
+    btn.classList.toggle('is-open', isOpen);
+    btn.textContent = isOpen ? '🔒 قفل الضلف والأدراج' : '🚪 فتح الضلف والأدراج';
+  });
+
+  document.getElementById('btnToggleOpenModal').addEventListener('click', () => {
+    if (!modalViewer3D) return;
+    const isOpen = modalViewer3D.toggleOpen();
+    const btn = document.getElementById('btnToggleOpenModal');
+    btn.classList.toggle('is-open', isOpen);
+    btn.textContent = isOpen ? '🔒 قفل الضلف/الأدراج' : '🚪 فتح الضلف/الأدراج';
+  });
+
+  document.getElementById('btnSave3DImage').addEventListener('click', () => {
+    if (!mainViewer3D) return;
+    const safeName = (project.name || 'acrylic-3d').replace(/[^\w\u0600-\u06FF-]+/g, '_');
+    mainViewer3D.exportSnapshot(`${safeName}_3D.png`);
+    showToast('تم حفظ صورة 3D على جهازك 📸');
+  });
+
+  window.addEventListener('resize', () => {
+    refreshMain3DScene();
+    if (modalViewer3D && document.getElementById('wallModal').classList.contains('open')) {
+      modalViewer3D.render();
+    }
+  });
+
+  document.getElementById('btnLoadDemoShop').addEventListener('click', () => {
+    project = createDemoShopProject(settings);
+    selected3DPalette = project.themeColor || 'glossWhite';
+    selected3DTarget = 'room';
+    recomputeAll();
+    showToast('تم تحميل مثال محل الـ 4 حيطان 🏪');
+  });
+
+  document.getElementById('btnLoadDemoKitchen').addEventListener('click', () => {
+    project = createDemoKitchenProject(settings);
+    selected3DPalette = project.themeColor || 'anthracite';
+    selected3DTarget = 'room';
+    recomputeAll();
+    showToast('تم تحميل مثال مطبخ الأكريليك (لونين + أدراج) 🍳');
+  });
+
+  // Unit Edit / Delete / 3D delegation
+  document.getElementById('unitsContainer').addEventListener('click', (e) => {
+    const view3dBtn = e.target.closest('[data-view-3d]');
+    if (view3dBtn) {
+      selected3DTarget = view3dBtn.getAttribute('data-view-3d');
+      render3DTab();
+      switchTab('tab-3d');
+      return;
+    }
+    const editBtn = e.target.closest('[data-edit-unit]');
+    if (editBtn) {
+      const u = project.units.find((x) => x.id === editBtn.dataset.editUnit);
+      if (u) u.type === 'custom' ? openCustomModal(u) : openWallModal(u);
+      return;
+    }
+    const delBtn = e.target.closest('[data-del-unit]');
+    if (delBtn) {
+      project.units = project.units.filter((x) => x.id !== delBtn.dataset.delUnit);
+      recomputeAll();
+      showToast('تم حذف الوحدة');
+    }
+  });
+
+  // Modal close buttons & backdrop
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+  });
+  document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+    bd.addEventListener('click', (e) => {
+      if (e.target === bd) bd.classList.remove('open');
+    });
+  });
+
+  // Wall Modal Presets
+  document.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.preset;
+      const setDrawers = (on, count = 3) => {
+        document.getElementById('wfHasDrawers').checked = on;
+        document.getElementById('wfDrawerCount').value = count;
+        document.getElementById('wfDrawersBox').classList.toggle('hidden', !on);
+      };
+      const setDoors = (on, h = 80, count = '') => {
+        document.getElementById('wfHasDoors').checked = on;
+        document.getElementById('wfDoorHeight').value = h;
+        document.getElementById('wfDoorCount').value = count;
+        document.getElementById('wfDoorsBox').classList.toggle('hidden', !on);
+      };
+
+      if (p === 'cosmetics45') {
+        document.getElementById('wfUnitRole').value = 'standard';
+        document.getElementById('wfHeight').value = 240;
+        document.getElementById('wfDepth').value = 35;
+        document.getElementById('wfColSpacing').value = 45;
+        document.getElementById('wfRowSpacing').value = 40;
+        document.getElementById('wfHasLegs').checked = true;
+        setDrawers(false);
+        setDoors(false);
+        setDivMode('spacing');
+      } else if (p === 'cosmetics50') {
+        document.getElementById('wfUnitRole').value = 'standard';
+        document.getElementById('wfHeight').value = 240;
+        document.getElementById('wfDepth').value = 35;
+        document.getElementById('wfColSpacing').value = 50;
+        document.getElementById('wfRowSpacing').value = 40;
+        document.getElementById('wfHasLegs').checked = true;
+        setDrawers(false);
+        setDoors(false);
+        setDivMode('spacing');
+      } else if (p === 'kitchenBase') {
+        document.getElementById('wfUnitRole').value = 'kitchenBase';
+        document.getElementById('wfMaterial').value = 'counter18';
+        document.getElementById('wfWidth').value = 120;
+        document.getElementById('wfHeight').value = 80;
+        document.getElementById('wfDepth').value = 58;
+        document.getElementById('wfColsCount').value = 2;
+        document.getElementById('wfRowsCount').value = 2;
+        document.getElementById('wfHasLegs').checked = true;
+        document.getElementById('wfDoorMaterial').value = 'acrylic18';
+        setDrawers(false);
+        setDoors(true, 80, 3);
+        setDivMode('count');
+      } else if (p === 'kitchenDrawers') {
+        document.getElementById('wfUnitRole').value = 'kitchenBase';
+        document.getElementById('wfMaterial').value = 'counter18';
+        document.getElementById('wfWidth').value = 80;
+        document.getElementById('wfHeight').value = 80;
+        document.getElementById('wfDepth').value = 58;
+        document.getElementById('wfColsCount').value = 1;
+        document.getElementById('wfRowsCount').value = 1;
+        document.getElementById('wfHasLegs').checked = true;
+        document.getElementById('wfDrawerMatMirror').value = 'acrylic18';
+        setDoors(false);
+        setDrawers(true, 3);
+        setDivMode('count');
+      } else if (p === 'kitchenTop') {
+        document.getElementById('wfUnitRole').value = 'kitchenUpper';
+        document.getElementById('wfMaterial').value = 'counter18';
+        document.getElementById('wfWidth').value = 140;
+        document.getElementById('wfHeight').value = 80;
+        document.getElementById('wfDepth').value = 35;
+        document.getElementById('wfColsCount').value = 2;
+        document.getElementById('wfRowsCount').value = 2;
+        document.getElementById('wfHasLegs').checked = false;
+        document.getElementById('wfDoorMaterial').value = 'acrylic18';
+        setDrawers(false);
+        setDoors(true, 80, 3);
+        setDivMode('count');
+      } else if (p === 'kitchenTall') {
+        document.getElementById('wfUnitRole').value = 'kitchenTall';
+        document.getElementById('wfMaterial').value = 'counter18';
+        document.getElementById('wfWidth').value = 70;
+        document.getElementById('wfHeight').value = 225;
+        document.getElementById('wfDepth').value = 60;
+        document.getElementById('wfColsCount').value = 1;
+        document.getElementById('wfRowsCount').value = 5;
+        document.getElementById('wfHasLegs').checked = true;
+        document.getElementById('wfDoorMaterial').value = 'acrylic18';
+        setDrawers(false);
+        setDoors(true, 225, 2);
+        setDivMode('count');
+      }
+      updateWallModalPreview();
+    });
+  });
+
+  // Wall Modal live updates
+  document.querySelectorAll('#divModeSegmented button').forEach((btn) => {
+    btn.addEventListener('click', () => setDivMode(btn.dataset.mode));
+  });
+  document.getElementById('wfHasDoors').addEventListener('change', (e) => {
+    if (e.target.checked) {
+      document.getElementById('wfHasDrawers').checked = false;
+      document.getElementById('wfDrawersBox').classList.add('hidden');
+    }
+    document.getElementById('wfDoorsBox').classList.toggle('hidden', !e.target.checked);
+    updateWallModalPreview();
+  });
+  document.getElementById('wfHasDrawers').addEventListener('change', (e) => {
+    if (e.target.checked) {
+      document.getElementById('wfHasDoors').checked = false;
+      document.getElementById('wfDoorsBox').classList.add('hidden');
+    }
+    document.getElementById('wfDrawersBox').classList.toggle('hidden', !e.target.checked);
+    updateWallModalPreview();
+  });
+  document.getElementById('wallForm').addEventListener('input', updateWallModalPreview);
+  document.getElementById('wallForm').addEventListener('change', updateWallModalPreview);
+
+  document.getElementById('wallForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('wfId').value;
+    const draft = getWallFormDraft();
+    if (id) {
+      const idx = project.units.findIndex((u) => u.id === id);
+      if (idx >= 0) project.units[idx] = { ...draft, id };
+    } else {
+      project.units.push({ ...draft, id: `u_${Date.now()}` });
+    }
+    // Reset auto overrides so counts update accurately when walls change
+    project.pricing.pvcMetersOverride = null;
+    project.pricing.legsCountOverride = null;
+    project.pricing.hingesCountOverride = null;
+    project.pricing.slidesCountOverride = null;
+
+    closeModal('wallModal');
+    recomputeAll();
+    showToast('تم حفظ الحائط وتحديث الألواح ✅');
+  });
+
+  // Custom Piece Form
+  document.getElementById('customForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = document.getElementById('cfId').value;
+    const item = {
+      id: id || `c_${Date.now()}`,
+      type: 'custom',
+      name: document.getElementById('cfName').value.trim() || 'قطعة مخصصة',
+      material: document.getElementById('cfMaterial').value,
+      length: Number(document.getElementById('cfLength').value) || 50,
+      width: Number(document.getElementById('cfWidth').value) || 30,
+      qty: Number(document.getElementById('cfQty').value) || 1,
+      edgeSides: Number(document.getElementById('cfEdges').value)
+    };
+    if (id) {
+      const idx = project.units.findIndex((u) => u.id === id);
+      if (idx >= 0) project.units[idx] = item;
+    } else {
+      project.units.push(item);
+    }
+    project.pricing.pvcMetersOverride = null;
+    closeModal('customModal');
+    recomputeAll();
+    showToast('تم حفظ القطعة ✅');
+  });
+
+  // Cutting Tab Controls
+  document.getElementById('chkGrainLock').addEventListener('change', (e) => {
+    project.grainLock = e.target.checked;
+    recomputeAll();
+  });
+
+  document.getElementById('sheetsDiagramsContainer').addEventListener('click', (e) => {
+    const pieceG = e.target.closest('.cut-piece');
+    if (pieceG && pieceG.dataset.info) {
+      showToast(pieceG.dataset.info);
+    }
+  });
+
+  document.getElementById('btnCopyCutList').addEventListener('click', () => {
+    copyText(buildWorkshopCutListText(), 'تم نسخ قائمة التقطيع للورشة 📋');
+  });
+
+  document.getElementById('btnPrintCut').addEventListener('click', () => {
+    window.print();
+  });
+
+  // Pricing Tab live inputs
+  document.getElementById('pricingSheetsRows').addEventListener('change', (e) => {
+    const inp = e.target.closest('[data-mat-price]');
+    if (!inp) return;
+    project.pricing.sheetPrices[inp.dataset.matPrice] = Number(inp.value) || 0;
+    recomputeAll();
+  });
+
+  const bindPricingInput = (id, key, isOverride = false) => {
+    document.getElementById(id).addEventListener('change', (e) => {
+      project.pricing[key] = isOverride && e.target.value === '' ? null : Number(e.target.value) || 0;
+      recomputeAll();
+    });
+  };
+
+  bindPricingInput('inCutFeePerSheet', 'cutFeePerSheet');
+  bindPricingInput('inTransport', 'transport');
+  bindPricingInput('inLabor', 'labor');
+  bindPricingInput('inPvcMeters', 'pvcMetersOverride', true);
+  bindPricingInput('inPvcPrice', 'pvcPricePerMeter');
+  bindPricingInput('inLegsCount', 'legsCountOverride', true);
+  bindPricingInput('inLegPrice', 'legPrice');
+  bindPricingInput('inHingesCount', 'hingesCountOverride', true);
+  bindPricingInput('inHingePrice', 'hingePrice');
+  bindPricingInput('inSlidesCount', 'slidesCountOverride', true);
+  bindPricingInput('inSlidePrice', 'slidePrice');
+  bindPricingInput('inOtherAcc', 'otherAccCost');
+
+  document.getElementById('chkIncludePvc').addEventListener('change', (e) => {
+    project.pricing.includePvc = e.target.checked;
+    recomputeAll();
+  });
+
+  document.getElementById('chkIncludeAcc').addEventListener('change', (e) => {
+    project.pricing.includeAccessories = e.target.checked;
+    recomputeAll();
+  });
+
+  document.getElementById('btnCopyQuote').addEventListener('click', () => {
+    copyText(buildCustomerQuoteText(), 'تم نسخ عرض السعر للزبون 📋');
+  });
+
+  document.getElementById('btnWhatsappQuote').addEventListener('click', () => {
+    const txt = buildCustomerQuoteText();
+    copyText(txt, 'جاري فتح واتساب بعرض السعر...');
+    window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+  });
+
+  // Settings & Archive
+  document.getElementById('btnSaveSettings').addEventListener('click', () => {
+    settings.sheetLength = Number(document.getElementById('setSheetLength').value) || 244;
+    settings.sheetWidth = Number(document.getElementById('setSheetWidth').value) || 122;
+    settings.boardThickness = Number(document.getElementById('setBoardThickness').value) || 1.8;
+    settings.kerf = Number(document.getElementById('setKerf').value) || 0.4;
+    settings.sheetTrim = Number(document.getElementById('setTrim').value) || 0;
+
+    settings.prices.acrylic18 = Number(document.getElementById('setPriceAcrylic').value) || 2850;
+    settings.prices.counter18 = Number(document.getElementById('setPriceCounter').value) || 1250;
+    settings.prices.mdf18 = Number(document.getElementById('setPriceMdf').value) || 1150;
+    settings.prices.fiber6 = Number(document.getElementById('setPriceFiber').value) || 475;
+
+    // تحديث أسعار الشغلانة الحالية بالأسعار الجديدة
+    project.pricing.sheetPrices = { ...settings.prices };
+
+    saveSettingsToStorage();
+    recomputeAll();
+    showToast('تم حفظ الإعدادات وتحديث الأسعار ✅');
+  });
+
+  document.getElementById('savedProjectsList').addEventListener('click', (e) => {
+    const loadBtn = e.target.closest('[data-load-proj]');
+    if (loadBtn) {
+      const list = loadArchive();
+      const found = list.find((x) => x.id === loadBtn.dataset.loadProj);
+      if (found) {
+        project = structuredClone(found);
+        selected3DPalette = project.themeColor || 'glossWhite';
+        selected3DTarget = 'room';
+        recomputeAll();
+        switchTab('tab-job');
+        showToast(`تم فتح: ${project.name}`);
+      }
+      return;
+    }
+    const delBtn = e.target.closest('[data-del-proj]');
+    if (delBtn) {
+      const list = loadArchive().filter((x) => x.id !== delBtn.dataset.delProj);
+      saveArchive(list);
+      renderSettingsTab();
+      showToast('تم حذف الشغلانة من الأرشيف');
+    }
+  });
+
+  // تصدير واستيراد نسخة احتياطية كاملة (الشغلانات + الإعدادات + الأسعار)
+  document.getElementById('btnExportBackup').addEventListener('click', () => {
+    const payload = {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      settings,
+      currentProject: project,
+      archive: loadArchive()
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `maqasatak-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('تم تنزيل ملف النسخة الاحتياطية ✅');
+  });
+
+  document.getElementById('btnImportBackup').addEventListener('click', () => {
+    document.getElementById('inImportBackupFile').click();
+  });
+
+  document.getElementById('inImportBackupFile').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result));
+        if (data.settings) {
+          settings = { ...DEFAULT_SETTINGS, ...data.settings, prices: { ...DEFAULT_SETTINGS.prices, ...(data.settings.prices || {}) } };
+          saveSettingsToStorage();
+        }
+        if (Array.isArray(data.archive)) {
+          saveArchive(data.archive);
+        }
+        if (data.currentProject) {
+          project = data.currentProject;
+          selected3DPalette = project.themeColor || 'glossWhite';
+        }
+        recomputeAll();
+        showToast('تم استرجاع النسخة الاحتياطية بنجاح ✅');
+      } catch {
+        showToast('ملف النسخة الاحتياطية غير صحيح');
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+}
+
+// ==================== تسجيل Service Worker + زرار تثبيت التطبيق ====================
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+let deferredInstallPrompt = null;
+const installBtn = document.getElementById('btnInstallApp');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (installBtn) installBtn.classList.remove('hidden');
+});
+
+if (installBtn) {
+  installBtn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    if (choice.outcome === 'accepted') {
+      showToast('جاري تثبيت تطبيق مقاساتك على موبايلك 📲');
+      installBtn.classList.add('hidden');
+    }
+    deferredInstallPrompt = null;
+  });
+}
+
+window.addEventListener('appinstalled', () => {
+  if (installBtn) installBtn.classList.add('hidden');
+  showToast('تم تثبيت التطبيق بنجاح ✅');
+});
+
+// تشغيل أولي
+mainViewer3D = new Interactive3DViewer(document.getElementById('main3DCanvas'));
+modalViewer3D = new Interactive3DViewer(document.getElementById('modal3DCanvas'), {
+  yaw: -0.48,
+  pitch: 0.22,
+  zoom: 0.98
+});
+bindEvents();
+recomputeAll();
+
+})();
+  </script>
 </body>
 </html>
